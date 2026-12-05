@@ -24,17 +24,18 @@ export default function CollageMagikAccountDeletion() {
         </li>
       </List>
       <P>
-        This permanently deletes every collage in My Library, clears the collage you are working on and removes the
-        temporary working copies of the photos, videos and music you imported. It cannot be undone.
+        This permanently deletes every exported collage in My Library, clears the editor and removes the temporary
+        working copies of the photos, videos and music you imported. It cannot be undone. Saved <B>drafts</B> are not
+        removed by this button: delete them in My Library as below, or delete the app.
       </P>
 
-      <H2>Delete a single collage</H2>
+      <H2>Delete a single draft or collage</H2>
       <List ordered>
         <li>
           Tap <B>•••</B> and choose <B>My Library</B>.
         </li>
         <li>
-          Touch and hold a collage and tap <B>Delete</B>, or open it and tap <B>Delete</B>.
+          Touch and hold a draft or collage and tap <B>Delete</B>.
         </li>
       </List>
 
@@ -51,22 +52,20 @@ export default function CollageMagikAccountDeletion() {
         deleting there removes them from your other devices.
       </P>
 
-      <H2>Ads</H2>
+      <H2>Ads and usage data</H2>
       <P>
-        <B>Delete all my data</B> also resets your ad choices, so the app asks again after your next export. To change how ads use
-        your advertising identifier, go to iPhone <B>Settings → Privacy &amp; Security → Tracking</B>. In the EU, UK and Switzerland you
-        can choose <B>No ads</B> under <B>More ••• → About &amp; Privacy → Ads</B>. Data Meta Audience Network has already received for
-        ads is held by Meta under its own policy, not by us; see the{" "}
+        To stop your advertising identifier being used, go to iPhone <B>Settings → Privacy &amp; Security → Tracking</B>.
+        Data that Google or Meta have already received is held by them under their own policies; see the{" "}
         <Link href={`${BASE}/privacy-policy`} className="text-indigo-500 dark:text-indigo-400 hover:underline">
           Privacy Policy
         </Link>{" "}
-        for how to use Meta&apos;s controls.
+        for their controls and how to ask us to delete usage data.
       </P>
 
       <H2>What we hold</H2>
       <P>
         We do not receive your photos, videos, music or collages, and we keep no account or personal profile
-        about you. If you emailed us for support, we keep that email only as long as needed to help you; ask us at{" "}
+        about you. Usage data in Google Analytics is tied to random identifiers, not your name. If you emailed us for support, we keep that email only as long as needed to help you; ask us at{" "}
         <Mail /> and we will delete it. For details, read the{" "}
         <Link href={`${BASE}/privacy-policy`} className="text-indigo-500 dark:text-indigo-400 hover:underline">
           Privacy Policy

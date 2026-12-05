@@ -159,8 +159,8 @@ export default function CollageMagikLanding() {
             <p className="text-lg leading-8 text-muted-foreground">
               {APP_NAME} has no login and no server for your pictures. Everything you add and everything you export lives on your iPhone.
               Finished collages are kept in <strong>My Library</strong> inside the app, and you can delete them, or
-              everything, whenever you like. The app is free and shows an occasional ad from Meta Audience Network after you
-              export. Ads never get your pictures, and you choose whether they can be personalised.
+              everything, whenever you like. The app is free with Google ads, and Pro removes them.
+              Ads never get your pictures, and you choose whether you can be tracked.
             </p>
             <nav aria-label={`${APP_NAME} policies`} className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
               {links.map((l) => (

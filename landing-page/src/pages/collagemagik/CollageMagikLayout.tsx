@@ -7,7 +7,7 @@ import { A, B, H2, List, Mail, P, SUPPORT_EMAIL } from "../axpo-fitness/LegalLay
 export { A, B, H2, List, Mail, P, SUPPORT_EMAIL };
 
 export const APP_NAME = "CollageMagik";
-export const EFFECTIVE_DATE = "November 12, 2026";
+export const EFFECTIVE_DATE = "December 5, 2026";
 export const SITE_ORIGIN = "https://www.axpocreation.com";
 export const BASE = "/collagemagik";
 
