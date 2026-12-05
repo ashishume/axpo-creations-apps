@@ -77,7 +77,7 @@ export default function CollageMagikPrivacyPolicy() {
       <H2>Advertising</H2>
       <P>
         The free app shows ads from <A href="https://admob.google.com/home/">Google AdMob</A>: a small banner above the
-        tool bar, and a full-screen ad after an export. Ads never cover your collage while you edit. Buying Pro removes
+        tool bar, ads among the template cards, and a full-screen ad after an export. Ads never cover your collage while you edit. Buying Pro removes
         them.
       </P>
       <P>When the ad service runs, it collects and uses data from your device, which may include:</P>
@@ -98,6 +98,7 @@ export default function CollageMagikPrivacyPolicy() {
       <H2>Measuring installs and use</H2>
       <P>
         We advertise {APP_NAME} on other apps and sites, and need to know whether that works and whether the app is useful.
+        Pro removes ads; this measurement works the same with Pro.
       </P>
       <List>
         <li>
