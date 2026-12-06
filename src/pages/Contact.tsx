@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Mail, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
+import { CONTACT_EMAIL } from "@/lib/constants";
 
 export default function Contact() {
   const { toast } = useToast();
@@ -54,7 +55,9 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="font-semibold mb-1">Email Us</h3>
-                      <p className="text-sm text-muted-foreground">aaxpocreation@gmail.com</p>
+                      <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm text-muted-foreground hover:underline">
+                        {CONTACT_EMAIL}
+                      </a>
                     </div>
                   </div>
 

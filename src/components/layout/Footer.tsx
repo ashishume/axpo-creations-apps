@@ -1,6 +1,6 @@
 import { Mail, MapPin, Facebook, Instagram } from "lucide-react";
 import { Link } from "wouter";
-import { APPS } from "@/lib/constants";
+import { APPS, CONTACT_EMAIL } from "@/lib/constants";
 import { motion, useReducedMotion } from "framer-motion";
 
 export function Footer() {
@@ -105,7 +105,9 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-primary shrink-0" />
-                <span>aaxpocreation@gmail.com</span>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-primary transition-colors">
+                  {CONTACT_EMAIL}
+                </a>
               </li>
             </ul>
           </motion.div>

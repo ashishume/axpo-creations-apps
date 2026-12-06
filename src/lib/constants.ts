@@ -28,7 +28,7 @@ export const APPS = {
 } as const;
 
 /** Public contact email. */
-export const CONTACT_EMAIL = "aaxpocreation@gmail.com";
+export const CONTACT_EMAIL = "axpolabs@gmail.com";
 
 /** Backend API base URL for Axpo Money account deletion requests. Set VITE_API_URL in .env. */
 export const API_BASE_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "") || "";
