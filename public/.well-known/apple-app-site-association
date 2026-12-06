@@ -6,6 +6,12 @@
         "components": [
           { "/": "/axpo-fitness/exercise/*", "comment": "Shared exercise videos open in Axpo Fitness" }
         ]
+      },
+      {
+        "appIDs": ["83FYPW267R.com.axpo.expense"],
+        "components": [
+          { "/": "/open/family/invite/*", "comment": "Family invites open in Axpo Money" }
+        ]
       }
     ]
   }
