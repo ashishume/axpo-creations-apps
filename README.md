@@ -1,11 +1,11 @@
-# Landing Page
+# Axpo Labs landing page
 
-AxpoCreation landing website — React + Vite + TypeScript + Tailwind v4.
+The Axpo Labs website uses React, Vite, TypeScript, and Tailwind v4.
 
 ## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -28,7 +28,10 @@ invitations through sign-in are still required for automatic joining.
 
 ## Build
 
+Run the same checks as GitHub Actions from the repository root:
+
 ```bash
+npm run test:figureout
 npm run build
 ```
 
