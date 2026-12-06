@@ -10,12 +10,16 @@
     }
   },
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.axpo.expense",
       "sha256_cert_fingerprints": [
-        "43:EC:0A:50:FC:5A:15:7E:D5:21:A7:9F:22:4E:1F:28:19:B9:64:69:8E:E5:D9:57:AC:AA:19:C6:0B:F4:1B:13"
+        "43:EC:0A:50:FC:5A:15:7E:D5:21:A7:9F:22:4E:1F:28:19:B9:64:69:8E:E5:D9:57:AC:AA:19:C6:0B:F4:1B:13",
+        "CC:D9:60:6D:1D:A4:EA:96:BB:80:67:AB:F4:65:9D:B1:B9:DC:9F:AD:04:F8:FA:23:ED:93:F7:BB:51:7C:8C:54"
       ]
     }
   }
