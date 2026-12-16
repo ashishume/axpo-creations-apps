@@ -32,6 +32,7 @@ Run the same checks as GitHub Actions from the repository root:
 
 ```bash
 npm run test:figureout
+npm run test:axpofit
 npm run build
 ```
 
@@ -51,6 +52,25 @@ tests and the production build on pull requests and pushes to `main`.
 The former monorepo layout, including billing, the backend, and the school app,
 is preserved on `archive/full-stack`.
 
+
+## AxpoFit store link and Google Ads conversions
+
+Share `https://www.axpocreation.com/download-axpofit-app`. iPhone and iPad go to
+the App Store, Android goes to Google Play, and desktop shows both buttons. Add
+`?store=ios` or `?store=android` to pick a store. `utm_*` and `gclid` are passed
+to Google Play as the install referrer. The store buttons at the end of
+`/axpo-fitness` go through this link too.
+
+To turn on conversion tracking, create two website conversion actions in Google
+Ads (iOS store click and Android store click, counting **One** per click) and put
+the tag ID and the two labels in `public/download-axpofit-app/redirect.js`. Until
+then the link redirects without loading anything from Google.
+
+- These conversions count store visits, not installs or sign-ins. Those need
+  analytics inside the apps.
+- Google Ads can disapprove an ad whose final URL redirects to another domain
+  ("destination mismatch"). Use `/axpo-fitness` as the ad's final URL and keep
+  the redirect link for sharing.
 
 ## Mindstrike App Store pages
 

@@ -9,9 +9,11 @@ export const APPS = {
   },
   fitness: {
     name: "Axpo Fitness",
-    iosUrl: "https://apps.apple.com/us/app/axpo-workout-meal-planner/id6822320198",
+    iosUrl: "https://apps.apple.com/app/id6822320198",
     androidUrl: "https://play.google.com/store/apps/details?id=com.axpo.fitness",
     siteUrl: "/axpo-fitness",
+    /** Device-aware store link with Google Ads conversions (public/download-axpofit-app). */
+    downloadUrl: "/download-axpofit-app",
   },
   mindstrike: {
     name: "Mindstrike",

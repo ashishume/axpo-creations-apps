@@ -107,6 +107,13 @@ function usePageMetadata() {
   }, []);
 }
 
+/** Goes through the store link so the click is counted, keeping the ad's gclid and utm parameters. */
+function storeLink(store: "ios" | "android") {
+  const params = new URLSearchParams(window.location.search);
+  params.set("store", store);
+  return `${APPS.fitness.downloadUrl}?${params}`;
+}
+
 function Brand() {
   return (
     <a className="fitness-brand" href="/axpo-fitness" aria-label="Axpo Fitness home">
@@ -297,8 +304,8 @@ export default function AxpoFitnessLanding() {
           <h2>Feel good about<br /><em>where you’re going.</em></h2>
           <p>Build a routine that makes a little more room for you.</p>
           <div className="fitness-final-actions">
-            <a className="fitness-button-light" href={APPS.fitness.androidUrl} target="_blank" rel="noopener noreferrer">Get it on Google Play <ArrowUpRight size={17} /></a>
-            <a className="fitness-button-light" href={APPS.fitness.iosUrl} target="_blank" rel="noopener noreferrer">Download on the App Store <ArrowUpRight size={17} /></a>
+            <a className="fitness-button-light" href={storeLink("android")} target="_blank" rel="noopener">Get it on Google Play <ArrowUpRight size={17} /></a>
+            <a className="fitness-button-light" href={storeLink("ios")} target="_blank" rel="noopener">Download on the App Store <ArrowUpRight size={17} /></a>
             <a className="fitness-button-outline" href="/axpo-fitness/support">Visit support <ArrowRight size={16} /></a>
           </div>
           <span className="fitness-final-footnote"><CircleHelp size={14} /> General wellness guidance only. Axpo Fitness is not medical care.</span>

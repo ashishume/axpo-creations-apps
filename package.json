@@ -6,6 +6,7 @@
   "scripts": {
     "predev": "node scripts/generate-figureout-legal.mjs",
     "prebuild": "node scripts/generate-figureout-legal.mjs",
+    "test:axpofit": "node --test scripts/axpofit-redirect.test.mjs",
     "test:figureout": "node --test scripts/figureout-legal.test.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build",

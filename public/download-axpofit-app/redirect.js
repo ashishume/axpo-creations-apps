@@ -1,0 +1,93 @@
+// AxpoFit store link: https://www.axpocreation.com/download-axpofit-app
+// Sends phones to their store and records a Google Ads conversion per store first.
+// ?store=ios or ?store=android picks the store regardless of the device.
+(function (window, document) {
+  // From Google Ads: Goals > Conversions > (the action) > Tag setup. These values are public.
+  // `send_to: "AW-123456789/AbCdEf"` means tagId "AW-123456789" and label "AbCdEf".
+  // While they are empty, nothing is loaded from Google and the link redirects at once.
+  var GOOGLE_ADS = {
+    tagId: "",
+    labels: { ios: "", android: "" },
+  };
+
+  // ID-only App Store URL: keeps working if the app is renamed, and opens the visitor's own country store.
+  var STORES = {
+    ios: "https://apps.apple.com/app/id6822320198",
+    android: "https://play.google.com/store/apps/details?id=com.axpo.fitness",
+  };
+  var CAMPAIGN_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"];
+  var MAX_WAIT_MS = 2000; // Never hold the visitor longer than this if Google is slow or blocked.
+
+  var query = new URLSearchParams(window.location.search);
+
+  function detectStore() {
+    var forced = query.get("store");
+    if (forced === "ios" || forced === "android") return forced;
+    var nav = window.navigator;
+    var ua = nav.userAgent || "";
+    if (/android/i.test(ua)) return "android";
+    // iPadOS identifies itself as a Mac, so check for touch.
+    if (/iPad|iPhone|iPod/i.test(ua) || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1)) return "ios";
+    return null;
+  }
+
+  function storeUrl(store) {
+    if (store !== "android") return STORES[store];
+    // Google Play hands `referrer` to the installed app, so installs keep their campaign.
+    var referrer = new URLSearchParams();
+    CAMPAIGN_KEYS.forEach(function (key) {
+      if (query.get(key)) referrer.set(key, query.get(key));
+    });
+    var value = referrer.toString();
+    return value ? STORES.android + "&referrer=" + encodeURIComponent(value) : STORES.android;
+  }
+
+  function trackThen(store, leave) {
+    var label = GOOGLE_ADS.tagId && GOOGLE_ADS.labels[store];
+    if (!label) return leave();
+    var left = false;
+    function once() {
+      if (left) return;
+      left = true;
+      leave();
+    }
+    window.gtag("event", "conversion", {
+      send_to: GOOGLE_ADS.tagId + "/" + label,
+      event_callback: once,
+      transport_type: "beacon",
+    });
+    window.setTimeout(once, MAX_WAIT_MS);
+  }
+
+  if (GOOGLE_ADS.tagId) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    window.gtag("config", GOOGLE_ADS.tagId); // Also saves the ad click ID (gclid) from the URL.
+    var tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + GOOGLE_ADS.tagId;
+    document.head.appendChild(tag);
+  }
+
+  // Store buttons (desktop visitors, or a phone where the automatic redirect did not happen).
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest && event.target.closest("a[data-store]");
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    var store = link.getAttribute("data-store");
+    trackThen(store, function () {
+      window.location.assign(storeUrl(store));
+    });
+  });
+
+  var detected = detectStore();
+  if (detected) {
+    document.documentElement.className = "redirecting";
+    trackThen(detected, function () {
+      window.location.replace(storeUrl(detected));
+    });
+  }
+})(window, document);
