@@ -51,7 +51,10 @@
       .status{display:none;margin-top:36px;color:var(--dim);font-size:15px}
       .spinner{width:30px;height:30px;margin:0 auto 14px;border-radius:50%;border:3px solid rgba(127,243,222,.18);border-top-color:var(--mint);animation:spin .8s linear infinite}
       .redirecting .status{display:block}
-      .redirecting .stores{margin-top:20px}
+      .redirecting .stores,.stuck .stores{margin-top:20px}
+      .stuck .status{display:block}
+      .stuck .spinner,.stuck .opening,.retry{display:none}
+      .stuck .retry{display:inline}
       footer{margin-top:40px;font-size:12px;color:rgba(255,255,255,.45)}
       footer a{color:inherit}
       @keyframes spin{to{transform:rotate(360deg)}}
@@ -76,7 +79,8 @@
 
       <div class="status" role="status">
         <div class="spinner" aria-hidden="true"></div>
-        Opening your app store…
+        <span class="opening">Opening your app store…</span>
+        <span class="retry">Store didn’t open? Tap your store below.</span>
       </div>
 
       <div class="stores">

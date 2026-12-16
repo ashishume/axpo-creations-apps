@@ -17,18 +17,23 @@
   };
   var CAMPAIGN_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"];
   var MAX_WAIT_MS = 2000; // Never hold the visitor longer than this if Google is slow or blocked.
+  var IOS_FALLBACK_MS = 2500; // Then try the App Store web link if the app link did nothing.
+  var STUCK_MS = 3000; // Then ask the visitor to tap: a tap opens the store where a redirect may not.
 
   var query = new URLSearchParams(window.location.search);
 
-  function detectStore() {
-    var forced = query.get("store");
-    if (forced === "ios" || forced === "android") return forced;
+  function deviceStore() {
     var nav = window.navigator;
     var ua = nav.userAgent || "";
     if (/android/i.test(ua)) return "android";
     // iPadOS identifies itself as a Mac, so check for touch.
     if (/iPad|iPhone|iPod/i.test(ua) || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1)) return "ios";
     return null;
+  }
+
+  function detectStore() {
+    var forced = query.get("store");
+    return forced === "ios" || forced === "android" ? forced : deviceStore();
   }
 
   function storeUrl(store) {
@@ -40,6 +45,35 @@
     });
     var value = referrer.toString();
     return value ? STORES.android + "&referrer=" + encodeURIComponent(value) : STORES.android;
+  }
+
+  // Opens the store app itself. A plain web link can leave people on the store's website,
+  // above all inside Instagram, Facebook and other in-app browsers. `go` navigates the page.
+  function openStore(store, go) {
+    var web = storeUrl(store);
+    var ua = window.navigator.userAgent || "";
+    var onThatDevice = deviceStore() === store;
+
+    if (onThatDevice && store === "android") {
+      // Chrome follows the fallback by itself if it cannot start Google Play.
+      go(
+        "intent://" + web.split("/store/apps/")[1] +
+          "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" +
+          encodeURIComponent(web) + ";end",
+      );
+    } else if (onThatDevice && (!/Safari\//.test(ua) || /FBAN|FBAV|Instagram/.test(ua))) {
+      // In-app browsers on iOS. Safari itself opens the App Store from the web link.
+      go("itms-apps://" + web.slice("https://".length));
+      window.setTimeout(function () {
+        if (!document.hidden) go(web);
+      }, IOS_FALLBACK_MS);
+    } else {
+      go(web);
+    }
+
+    window.setTimeout(function () {
+      document.documentElement.className = "stuck";
+    }, STUCK_MS);
   }
 
   function trackThen(store, leave) {
@@ -79,7 +113,9 @@
     event.preventDefault();
     var store = link.getAttribute("data-store");
     trackThen(store, function () {
-      window.location.assign(storeUrl(store));
+      openStore(store, function (url) {
+        window.location.assign(url);
+      });
     });
   });
 
@@ -87,7 +123,9 @@
   if (detected) {
     document.documentElement.className = "redirecting";
     trackThen(detected, function () {
-      window.location.replace(storeUrl(detected));
+      openStore(detected, function (url) {
+        window.location.replace(url);
+      });
     });
   }
 })(window, document);

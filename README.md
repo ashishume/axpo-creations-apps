@@ -57,7 +57,9 @@ is preserved on `archive/full-stack`.
 
 Share `https://www.axpocreation.com/download-axpofit-app`. iPhone and iPad go to
 the App Store, Android goes to Google Play, and desktop shows both buttons. Add
-`?store=ios` or `?store=android` to pick a store. `utm_*` and `gclid` are passed
+`?store=ios` or `?store=android` to pick a store. The link asks for the store app
+itself (an Android intent; `itms-apps://` inside iOS in-app browsers) and falls
+back to the store web page. If a browser blocks that, the page asks for a tap. `utm_*` and `gclid` are passed
 to Google Play as the install referrer. The store buttons at the end of
 `/axpo-fitness` go through this link too.
 
