@@ -4,7 +4,8 @@
 export const APPS = {
   tracker: {
     name: "Axpo Money",
-    iosUrl: "https://apps.apple.com/in/app/axpo-expense-manager/id6759822547",
+    /** App Store listing "AxpoMoney: Daily Spend Tracker" (formerly Axpo Expense Manager). */
+    iosUrl: "https://apps.apple.com/app/id6759822547",
     androidUrl: "https://play.google.com/store/apps/details?id=com.axpo.expense",
   },
   fitness: {
@@ -23,7 +24,7 @@ export const APPS = {
   },
   collagemagik: {
     name: "CollageMagik",
-    /** App Store listing for CollageMagik: Collage Maker & Editor (bundle com.axpo.collagemagik). */
+    /** App Store listing "Collage Magic: Photo & Editor" (bundle com.axpo.collagemagik). */
     iosUrl: "https://apps.apple.com/app/id6832640005" as string | null,
     siteUrl: "/collagemagik",
   },

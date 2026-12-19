@@ -1,4 +1,4 @@
-import { Switch, Route, useLocation } from "wouter";
+import { Router as WouterRouter, Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -30,11 +30,11 @@ import CollageMagikAccountDeletion from "@/pages/collagemagik/CollageMagikAccoun
 import CollageMagikSupport from "@/pages/collagemagik/CollageMagikSupport";
 import { SiteMotion } from "@/components/motion/SiteMotion";
 
-function Router() {
+function Router({ prerendered }: { prerendered: boolean }) {
   const [location] = useLocation();
 
   return (
-    <SiteMotion routeKey={location}>
+    <SiteMotion routeKey={location} skipInitialAnimation={prerendered}>
       <Switch location={location}>
         <Route path="/" component={Home} />
         <Route path="/about" component={About} />
@@ -72,12 +72,21 @@ function Router() {
   );
 }
 
-function App() {
+type AppProps = {
+  /** Path to render on the server (scripts/prerender.mjs). */
+  ssrPath?: string;
+  /** True when the HTML was pre-rendered: the first page is already on screen, so it is not faded in. */
+  prerendered?: boolean;
+};
+
+function App({ ssrPath, prerendered = false }: AppProps) {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        <Router />
+        <WouterRouter ssrPath={ssrPath}>
+          <Router prerendered={prerendered} />
+        </WouterRouter>
       </TooltipProvider>
     </QueryClientProvider>
   );

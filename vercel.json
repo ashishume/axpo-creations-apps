@@ -61,7 +61,15 @@
     },
     {
       "source": "/axpo-fitness",
-      "destination": "/index.html"
+      "destination": "/axpo-fitness/index.html"
+    },
+    {
+      "source": "/expense-tracker-app",
+      "destination": "/expense-tracker-app/index.html"
+    },
+    {
+      "source": "/collagemagik",
+      "destination": "/collagemagik/index.html"
     },
     {
       "source": "/axpo-fitness/privacy-policy",
@@ -92,6 +100,15 @@
         {
           "key": "Content-Type",
           "value": "application/json"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
         }
       ]
     }

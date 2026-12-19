@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   Activity,
   ArrowDown,
@@ -17,11 +17,9 @@ import {
 } from "lucide-react";
 import "./AxpoFitnessLanding.css";
 import { APPS } from "@/lib/constants";
-
-const PAGE_TITLE = "Axpo Fitness — a routine that feels like yours";
-const PAGE_DESCRIPTION =
-  "Personalized workouts, thoughtful meal planning and coaching to help you build a healthier routine, one day at a time.";
-const PAGE_URL = "https://www.axpocreation.com/axpo-fitness";
+import { AppFaq } from "@/components/seo/AppFaq";
+import { FITNESS_FAQ, SEO_PAGES } from "@/seo/apps";
+import { useSeo } from "@/seo/useSeo";
 
 const focusAreas = [
   { icon: Dumbbell, label: "Training" },
@@ -80,38 +78,18 @@ const steps = [
   },
 ];
 
-function usePageMetadata() {
+/**
+ * Goes through the store link so the click is counted, keeping the ad's gclid and utm parameters. The pre-rendered
+ * HTML has the plain link; the page's own query string is added once it runs in the browser.
+ */
+function useStoreLink(store: "ios" | "android") {
+  const [href, setHref] = useState(`${APPS.fitness.downloadUrl}?store=${store}`);
   useEffect(() => {
-    const previousTitle = document.title;
-    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    const previousDescription = description?.content;
-    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    const createdCanonical = canonical === null;
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.appendChild(canonical);
-    }
-    const previousCanonical = canonical.getAttribute("href");
-
-    document.title = PAGE_TITLE;
-    description?.setAttribute("content", PAGE_DESCRIPTION);
-    canonical.href = PAGE_URL;
-
-    return () => {
-      document.title = previousTitle;
-      if (description && previousDescription !== undefined) description.content = previousDescription;
-      if (createdCanonical) canonical.remove();
-      else if (previousCanonical !== null) canonical.href = previousCanonical;
-    };
-  }, []);
-}
-
-/** Goes through the store link so the click is counted, keeping the ad's gclid and utm parameters. */
-function storeLink(store: "ios" | "android") {
-  const params = new URLSearchParams(window.location.search);
-  params.set("store", store);
-  return `${APPS.fitness.downloadUrl}?${params}`;
+    const params = new URLSearchParams(window.location.search);
+    params.set("store", store);
+    setHref(`${APPS.fitness.downloadUrl}?${params}`);
+  }, [store]);
+  return href;
 }
 
 function Brand() {
@@ -178,7 +156,9 @@ function AppPreview() {
 }
 
 export default function AxpoFitnessLanding() {
-  usePageMetadata();
+  useSeo(SEO_PAGES.fitness);
+  const androidHref = useStoreLink("android");
+  const iosHref = useStoreLink("ios");
 
   return (
     <main className="fitness-page">
@@ -199,6 +179,7 @@ export default function AxpoFitnessLanding() {
             <div className="fitness-eyebrow"><span /> WELLNESS THAT WORKS WITH REAL LIFE</div>
             <h1>A healthier rhythm,<br /><em>on your terms.</em></h1>
             <p className="fitness-hero-lede">Workouts, food and everyday wellbeing—brought together in one thoughtful space, made to meet you where you are.</p>
+            <p className="fitness-hero-store-name"><strong>AxpoFit: Workout &amp; Meal Plan</strong> is a free AI workout and meal planner for iPhone and Android.</p>
             <div className="fitness-hero-actions">
               <a className="fitness-button-primary" href="#features">Get to know Axpo <ArrowRight size={17} /></a>
               <a className="fitness-button-quiet" href="#how-it-works"><span><ArrowDown size={15} /></span> See how it works</a>
@@ -297,6 +278,16 @@ export default function AxpoFitnessLanding() {
         </div>
       </section>
 
+      <AppFaq
+        id="fitness-faq"
+        title="AxpoFit questions, answered"
+        intro="AxpoFit is the App Store and Google Play name of Axpo Fitness."
+        items={FITNESS_FAQ}
+        className="fitness-faq"
+        itemClassName="border-[var(--fit-line)] bg-white"
+        mutedClassName="text-[var(--fit-muted)]"
+      />
+
       <section className="fitness-final" id="get-started">
         <div className="fitness-final-glow" aria-hidden="true" />
         <div className="fitness-container fitness-final-inner">
@@ -304,8 +295,8 @@ export default function AxpoFitnessLanding() {
           <h2>Feel good about<br /><em>where you’re going.</em></h2>
           <p>Build a routine that makes a little more room for you.</p>
           <div className="fitness-final-actions">
-            <a className="fitness-button-light" href={storeLink("android")} target="_blank" rel="noopener">Get it on Google Play <ArrowUpRight size={17} /></a>
-            <a className="fitness-button-light" href={storeLink("ios")} target="_blank" rel="noopener">Download on the App Store <ArrowUpRight size={17} /></a>
+            <a className="fitness-button-light" href={androidHref} target="_blank" rel="noopener">Get it on Google Play <ArrowUpRight size={17} /></a>
+            <a className="fitness-button-light" href={iosHref} target="_blank" rel="noopener">Download on the App Store <ArrowUpRight size={17} /></a>
             <a className="fitness-button-outline" href="/axpo-fitness/support">Visit support <ArrowRight size={16} /></a>
           </div>
           <span className="fitness-final-footnote"><CircleHelp size={14} /> General wellness guidance only. Axpo Fitness is not medical care.</span>

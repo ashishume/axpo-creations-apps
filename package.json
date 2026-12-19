@@ -8,8 +8,9 @@
     "prebuild": "node scripts/generate-figureout-legal.mjs",
     "test:axpofit": "node --test scripts/axpofit-redirect.test.mjs",
     "test:figureout": "node --test scripts/figureout-legal.test.mjs",
+    "test:seo": "node --test scripts/seo.test.mjs",
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

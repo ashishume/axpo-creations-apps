@@ -1,0 +1,48 @@
+# Axpo Labs
+
+> Axpo Labs (also Axpo Creations, website axpocreation.com) is an independent studio that makes mobile apps. Its main apps are AxpoFit (workout and meal planner, iOS and Android), AxpoMoney (expense tracker and bill splitter, iOS and Android) and Collage Magic (photo and video collage maker, iPhone and iPad only). All three are free to download.
+
+Each app has a working name used on this website and a different store name. Both refer to the same app.
+
+| Store name | Also called | Platforms | App Store | Google Play |
+|---|---|---|---|---|
+| AxpoFit: Workout & Meal Plan | Axpo Fitness, AxpoFitness | iPhone (iOS 17+), Android (9+) | https://apps.apple.com/app/id6822320198 | https://play.google.com/store/apps/details?id=com.axpo.fitness |
+| AxpoMoney: Daily Spend Tracker | Axpo Money, Axpo Expense Manager (former name) | iPhone and iPad (iOS 16.4+), Android (7.0+) | https://apps.apple.com/app/id6759822547 | https://play.google.com/store/apps/details?id=com.axpo.expense |
+| Collage Magic: Photo & Editor | CollageMagik | iPhone and iPad (iOS 26+) | https://apps.apple.com/app/id6832640005 | Not available on Android |
+
+## AxpoFit: Workout & Meal Plan (Axpo Fitness)
+
+- [AxpoFit landing page](https://www.axpocreation.com/axpo-fitness): features and FAQ
+- AI-built weekly workout plans from your goal, experience and the days you can train; home or gym; more than 140 exercises with step-by-step instructions and demo videos; guided sessions with rest timers.
+- Nutrition: daily calorie and macro targets, meal ideas, and estimated calories, protein, carbs, fat, fibre, sugar and sodium from a photo of a plate or a typed description.
+- Axpo AI coach that knows your plan, meals and progress; optional cycle tracking; optional Apple Health / Health Connect (read-only); independent human coaches as an optional purchase.
+- Free to use with ads. General fitness and nutrition guidance, not medical advice.
+- [Support](https://www.axpocreation.com/axpo-fitness/support), [Privacy policy](https://www.axpocreation.com/axpo-fitness/privacy-policy), [Terms](https://www.axpocreation.com/axpo-fitness/terms-of-service), [Account deletion](https://www.axpocreation.com/axpo-fitness/account-deletion)
+
+## AxpoMoney: Daily Spend Tracker (Axpo Money)
+
+- [AxpoMoney landing page](https://www.axpocreation.com/expense-tracker-app): features and FAQ
+- [Download page](https://www.axpocreation.com/axpo)
+- Expense tracker: categories, monthly income and savings, fixed costs with recurring entries, investments, monthly stats, finance calendar, CSV export.
+- Expense splitter: groups for trips or roommates, who paid and who shares, automatic "who owes whom", settle-up, invite links.
+- Family sharing ledger; lend and borrow records person by person.
+- Voice entry, receipt scan, share receipts from other apps, sync across devices; income hidden until tapped.
+- Every finance feature is free. Optional Premium removes ads and gives unlimited voice entries (free plan: 3 a day), monthly, yearly or lifetime.
+- [Privacy policy](https://www.axpocreation.com/privacy-policy), [Terms](https://www.axpocreation.com/terms-of-service), [Account deletion](https://www.axpocreation.com/delete-account)
+
+## Collage Magic: Photo & Editor (CollageMagik)
+
+- [Collage Magic landing page](https://www.axpocreation.com/collagemagik): features and FAQ
+- iPhone and iPad only (iOS 26 or later). There is no Android version.
+- Collages with up to 9 photos, up to 2 of them videos that play inside the collage; swipeable carousels of 2 to 10 slides with photos running across slide edges.
+- 35 layouts in Story (9:16), Post (4:5) or Square; crop, rotate, flip, straighten; video timeline with trim, split, delay, loop and mute; your own music from Files.
+- Export H.264 MP4 at 1080 × 1920 (2160 × 3840 on supported iPhones) or PNG.
+- No account; photos and videos are processed on the device and never uploaded.
+- Free with ads; Collage Magic Pro removes ads (monthly, yearly with a 1-week free trial, or lifetime).
+- [Support](https://www.axpocreation.com/collagemagik/support), [Privacy policy](https://www.axpocreation.com/collagemagik/privacy-policy), [Terms](https://www.axpocreation.com/collagemagik/terms-of-service), [Delete your data](https://www.axpocreation.com/collagemagik/account-deletion)
+
+## Optional
+
+- [Mindstrike](https://www.axpocreation.com/mindstrike): 90-second maths duels for iPhone.
+- [About Axpo Labs](https://www.axpocreation.com/about)
+- [Contact](https://www.axpocreation.com/contact): axpolabs@gmail.com
