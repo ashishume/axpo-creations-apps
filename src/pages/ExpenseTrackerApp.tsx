@@ -1,15 +1,11 @@
-import { useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { APPS } from "@/lib/constants";
 import { AxpoMark } from "@/components/axpo/AxpoMark";
 import { ChartPie, HandCoins, Users } from "lucide-react";
-
-const PAGE_TITLE = "Axpo Money | Expenses, Splits & Lending, Simplified";
-const PAGE_DESCRIPTION =
-  "Track spending, split bills, and manage lending with Axpo Money.";
-const PAGE_URL = "https://www.axpocreation.com/expense-tracker-app";
-const LOGO_URL = "https://www.axpocreation.com/axpo-logo.png";
+import { AppFaq } from "@/components/seo/AppFaq";
+import { MONEY_FAQ, SEO_PAGES } from "@/seo/apps";
+import { useSeo } from "@/seo/useSeo";
 
 // Tones match the native category/status accents.
 const HIGHLIGHTS = [
@@ -33,95 +29,8 @@ const HIGHLIGHTS = [
   },
 ];
 
-function setMetaTag(
-  key: string,
-  content: string,
-  attr: "name" | "property" = "name"
-): () => void {
-  const selector = `meta[${attr}="${key}"]`;
-  let tag = document.head.querySelector<HTMLMetaElement>(selector);
-  if (!tag) {
-    tag = document.createElement("meta");
-    tag.setAttribute(attr, key);
-    document.head.appendChild(tag);
-  }
-  const previous = tag.getAttribute("content");
-  tag.setAttribute("content", content);
-
-  return () => {
-    if (previous !== null) {
-      tag?.setAttribute("content", previous);
-    } else {
-      tag?.remove();
-    }
-  };
-}
-
-function setCanonical(href: string): () => void {
-  let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  if (!link) {
-    link = document.createElement("link");
-    link.setAttribute("rel", "canonical");
-    document.head.appendChild(link);
-  }
-  const previous = link.getAttribute("href");
-  link.setAttribute("href", href);
-
-  return () => {
-    if (previous !== null) {
-      link?.setAttribute("href", previous);
-    } else {
-      link?.remove();
-    }
-  };
-}
-
-function setJsonLd(data: object): () => void {
-  const script = document.createElement("script");
-  script.type = "application/ld+json";
-  script.text = JSON.stringify(data);
-  document.head.appendChild(script);
-
-  return () => script.remove();
-}
-
 export default function ExpenseTrackerApp() {
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = PAGE_TITLE;
-
-    const cleanup = [
-      () => {
-        document.title = previousTitle;
-      },
-      setMetaTag("description", PAGE_DESCRIPTION),
-      setMetaTag("keywords", "Axpo Money, personal budget app, expense tracking, bill splitting, pocket friendly expense assistant"),
-      setMetaTag("robots", "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"),
-      setMetaTag("author", "AxpoCreation"),
-      setMetaTag("og:title", PAGE_TITLE, "property"),
-      setMetaTag("og:description", PAGE_DESCRIPTION, "property"),
-      setMetaTag("og:type", "website", "property"),
-      setMetaTag("og:url", PAGE_URL, "property"),
-      setMetaTag("og:image", LOGO_URL, "property"),
-      setMetaTag("twitter:card", "summary_large_image"),
-      setMetaTag("twitter:title", PAGE_TITLE),
-      setMetaTag("twitter:description", PAGE_DESCRIPTION),
-      setMetaTag("twitter:image", LOGO_URL),
-      setCanonical(PAGE_URL),
-      setJsonLd({
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "Axpo Money",
-        applicationCategory: "FinanceApplication",
-        operatingSystem: "Android, iOS",
-        description: PAGE_DESCRIPTION,
-        url: PAGE_URL,
-        image: LOGO_URL,
-      }),
-    ];
-
-    return () => cleanup.forEach((restore) => restore());
-  }, []);
+  useSeo(SEO_PAGES.money);
 
   return (
     <div className="theme-axpo min-h-screen flex flex-col bg-axpo-background text-axpo-text">
@@ -146,7 +55,10 @@ export default function ExpenseTrackerApp() {
                   Your money,
                   <span className="block text-[#D1B7F5]">in a good place.</span>
                 </h1>
-                <p className="mt-5 text-lg leading-relaxed text-white/80">
+                <p className="mt-5 text-sm font-medium text-white/70">
+                  <strong className="font-semibold text-white">AxpoMoney: Daily Spend Tracker</strong>, free for iPhone and Android
+                </p>
+                <p className="mt-3 text-lg leading-relaxed text-white/80">
                   Track daily spending, organize group splits, and stay on top of personal lending in one simple app.
                   Axpo Money is designed for everyday users who want clean records, quick entries, and
                   smarter money decisions without complex setup.
@@ -216,6 +128,15 @@ export default function ExpenseTrackerApp() {
             </div>
           </div>
         </section>
+        <AppFaq
+          id="money-faq"
+          title="AxpoMoney questions, answered"
+          intro="AxpoMoney is the App Store and Google Play name of Axpo Money, first released as Axpo Expense Manager."
+          items={MONEY_FAQ}
+          className="pb-4"
+          itemClassName="border-axpo-border bg-axpo-surface text-axpo-text"
+          mutedClassName="text-axpo-secondary-text"
+        />
       </main>
       <Footer />
     </div>

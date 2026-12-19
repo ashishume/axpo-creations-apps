@@ -16,13 +16,15 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { APPS } from "@/lib/constants";
-import { APP_NAME, BASE, usePageMeta } from "./CollageMagikLayout";
+import { APP_NAME, BASE, useCollageMagikFavicon } from "./CollageMagikLayout";
+import { AppFaq } from "@/components/seo/AppFaq";
+import { COLLAGE_FAQ, SEO_PAGES } from "@/seo/apps";
+import { useSeo } from "@/seo/useSeo";
 
 const SUBTITLE = "Collage Maker & Editor";
 
-const TITLE = `${APP_NAME}: ${SUBTITLE}`;
-const DESCRIPTION =
-  "Mix photos and videos that play inside one collage, or design a carousel whose photos flow across slides. 35 layouts, trim clips, add your own music, export in high quality. Free to download with a few ads, no account, and your photos are never uploaded.";
+/** App Store name; CollageMagik is the working name. */
+const STORE_NAME = "Collage Magic: Photo & Editor";
 
 const features: { icon: LucideIcon; title: string; body: string }[] = [
   {
@@ -69,7 +71,7 @@ const links = [
   { label: "Support", href: `${BASE}/support` },
 ];
 
-const FACTS = "Free to download · Ads, removable with Pro · No account · iPhone with iOS 26 or later";
+const FACTS = "Free to download · Ads, removable with Pro · No account · iPhone and iPad with iOS 26 or later";
 
 /** Opens the app's App Store page; falls back to a "coming soon" label if no link is set. */
 function AppStoreButton({ href }: { href: string | null }) {
@@ -90,7 +92,8 @@ function AppStoreButton({ href }: { href: string | null }) {
 }
 
 export default function CollageMagikLanding() {
-  usePageMeta(TITLE, DESCRIPTION, BASE);
+  useSeo(SEO_PAGES.collage);
+  useCollageMagikFavicon();
   const iosUrl = APPS.collagemagik.iosUrl;
 
   return (
@@ -102,7 +105,7 @@ export default function CollageMagikLanding() {
           <div aria-hidden="true" className="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-pink-500/20 blur-3xl" />
           <div className="container relative z-10 mx-auto flex max-w-3xl flex-col items-center px-4 text-center">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-violet-300/25 bg-violet-300/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-violet-200">
-              <Smartphone className="h-3.5 w-3.5" /> For iPhone
+              <Smartphone className="h-3.5 w-3.5" /> For iPhone and iPad
             </div>
             <img
               src="/collagemagik/icon.png"
@@ -122,7 +125,10 @@ export default function CollageMagikLanding() {
             <p className="mt-5 max-w-xl text-base leading-7 text-violet-50/80 sm:text-lg">
               {APP_NAME} mixes photos and videos in one collage for your Story or post, or turns your photos
               into a carousel that flows across slides so people keep swiping. Trim clips, add your own music and
-              export in high quality, all on your iPhone.
+              export in high quality, all on your iPhone or iPad.
+            </p>
+            <p className="mt-3 text-sm text-violet-100/70">
+              Find it on the App Store as <strong className="font-semibold text-white">{STORE_NAME}</strong>. iPhone and iPad only; there is no Android version.
             </p>
             <div className="mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
               <AppStoreButton href={iosUrl} />
@@ -172,6 +178,16 @@ export default function CollageMagikLanding() {
           </div>
         </section>
 
+        <AppFaq
+          id="cm-faq"
+          title="Collage Magic questions, answered"
+          intro={`Collage Magic is the App Store name of ${APP_NAME}.`}
+          items={COLLAGE_FAQ}
+          className="bg-slate-50 dark:bg-slate-900/50"
+          itemClassName="border-border/50 bg-background"
+          mutedClassName="text-muted-foreground"
+        />
+
         <section aria-labelledby="cm-download" className="relative overflow-hidden bg-[#150d2e] py-20 text-white">
           <div aria-hidden="true" className="absolute -right-24 -top-16 h-80 w-80 rounded-full bg-violet-500/25 blur-3xl" />
           <div className="container relative z-10 mx-auto flex max-w-3xl flex-col items-center px-4 text-center">
@@ -182,7 +198,7 @@ export default function CollageMagikLanding() {
               height={72}
               className="mb-5 h-[72px] w-[72px] rounded-[1.1rem] shadow-2xl shadow-black/40"
             />
-            <h2 id="cm-download" className="text-3xl font-bold font-heading">Get {APP_NAME} on your iPhone</h2>
+            <h2 id="cm-download" className="text-3xl font-bold font-heading">Get {APP_NAME} on your iPhone or iPad</h2>
             <p className="mt-3 max-w-xl text-base leading-7 text-violet-50/80">
               Mix photos and videos in one collage, or build a carousel that keeps people swiping.
             </p>

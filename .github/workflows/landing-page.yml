@@ -23,3 +23,4 @@ jobs:
       - run: npm run test:figureout
       - run: npm run test:axpofit
       - run: npm run build
+      - run: npm run test:seo

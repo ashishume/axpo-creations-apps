@@ -1,0 +1,8 @@
+# Axpo Labs: https://www.axpocreation.com
+# Search engines and AI assistants are welcome to read the public pages.
+User-agent: *
+Allow: /
+# Personal invite links (Axpo Money family and Splitter invites) are not useful in search results.
+Disallow: /open/
+
+Sitemap: https://www.axpocreation.com/sitemap.xml

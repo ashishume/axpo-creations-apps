@@ -11,8 +11,26 @@ export const EFFECTIVE_DATE = "December 5, 2026";
 export const SITE_ORIGIN = "https://www.axpocreation.com";
 export const BASE = "/collagemagik";
 
+/** Shows the CollageMagik logo in the browser tab while on these pages. */
+export function useCollageMagikFavicon() {
+  useEffect(() => {
+    const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (!favicon) return;
+    const previousFavicon = favicon.getAttribute("href");
+    const previousFaviconType = favicon.getAttribute("type");
+    favicon.setAttribute("href", "/collagemagik/icon.svg");
+    favicon.setAttribute("type", "image/svg+xml");
+    return () => {
+      if (previousFavicon !== null) favicon.setAttribute("href", previousFavicon);
+      if (previousFaviconType !== null) favicon.setAttribute("type", previousFaviconType);
+      else favicon.removeAttribute("type");
+    };
+  }, []);
+}
+
 /** Sets the tab title, description and canonical URL for a page, and puts them back when the page unmounts. */
 export function usePageMeta(title: string, description: string, path: string) {
+  useCollageMagikFavicon();
   useEffect(() => {
     const previousTitle = document.title;
     const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
@@ -26,25 +44,11 @@ export function usePageMeta(title: string, description: string, path: string) {
     }
     const previousCanonical = canonical.getAttribute("href");
 
-    // Show the CollageMagik logo in the browser tab while on these pages.
-    const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    const previousFavicon = favicon?.getAttribute("href") ?? null;
-    const previousFaviconType = favicon?.getAttribute("type") ?? null;
-    if (favicon) {
-      favicon.setAttribute("href", "/collagemagik/icon.svg");
-      favicon.setAttribute("type", "image/svg+xml");
-    }
-
     document.title = title;
     meta?.setAttribute("content", description);
     canonical.href = `${SITE_ORIGIN}${path}`;
 
     return () => {
-      if (favicon && previousFavicon !== null) {
-        favicon.setAttribute("href", previousFavicon);
-        if (previousFaviconType !== null) favicon.setAttribute("type", previousFaviconType);
-        else favicon.removeAttribute("type");
-      }
       document.title = previousTitle;
       if (meta && previousDescription !== null) meta.setAttribute("content", previousDescription);
       if (created) canonical?.remove();
@@ -67,7 +71,7 @@ export function LegalPage({
   path: string;
   children: ReactNode;
 }) {
-  usePageMeta(`${title} | ${APP_NAME}`, `${title} for ${APP_NAME}, the free photo and video collage maker for iPhone by AxpoCreation.`, path);
+  usePageMeta(`${title} | ${APP_NAME}`, `${title} for ${APP_NAME}, the free photo and video collage maker for iPhone and iPad by Axpo Labs.`, path);
 
   return (
     <div className="min-h-screen flex flex-col">

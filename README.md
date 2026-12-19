@@ -34,7 +34,13 @@ Run the same checks as GitHub Actions from the repository root:
 npm run test:figureout
 npm run test:axpofit
 npm run build
+npm run test:seo
 ```
+
+`npm run build` also pre-renders the app landing pages (`/axpo-fitness`, `/expense-tracker-app`, `/collagemagik`)
+so crawlers that do not run JavaScript get the full page, its own title and description, and its JSON-LD. Their
+search metadata and FAQ text live in `src/seo/apps.ts`. Check them with `npm run preview` (the dev server shows the
+client-rendered version).
 
 Output is in `dist/`. Preview with:
 

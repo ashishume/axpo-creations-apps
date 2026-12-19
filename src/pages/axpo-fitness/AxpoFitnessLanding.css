@@ -48,6 +48,12 @@
 .fitness-hero h1 { margin-top: 25px; font-size: clamp(50px, 6vw, 76px); line-height: .99; letter-spacing: -.058em; font-weight: 500; }
 .fitness-hero h1 em, .fitness-page h2 em { color: #bea2e9; font-style: normal; font-weight: 400; }
 .fitness-hero-lede { max-width: 485px; margin-top: 25px !important; color: #c5bfce; font-size: 16px; line-height: 1.8; }
+.fitness-hero-store-name { max-width: 485px; margin-top: 12px !important; color: #a9a2b5; font-size: 13px; line-height: 1.7; }
+.fitness-hero-store-name strong { color: #e6dcf7; font-weight: 600; }
+.fitness-faq { background: #f4f1f8; color: var(--fit-ink); }
+.fitness-faq h2 { font-weight: 500; letter-spacing: -.03em; }
+.fitness-faq h2 + p { margin-top: 16px; }
+.fitness-faq details > p { margin-top: 12px; }
 .fitness-hero-actions { display: flex; align-items: center; gap: 23px; margin-top: 32px; }
 .fitness-button-primary, .fitness-button-light, .fitness-button-outline { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 19px; border-radius: 999px; font-size: 13px; font-weight: 700; transition: transform .2s ease, background .2s ease; }
 .fitness-button-primary { color: #241d2f; background: #c9afeF; }

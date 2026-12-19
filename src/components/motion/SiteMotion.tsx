@@ -1,9 +1,11 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 type SiteMotionProps = {
   children: ReactNode;
   routeKey: string;
+  /** Show the first page without the fade-in (pre-rendered HTML is already visible). */
+  skipInitialAnimation?: boolean;
 };
 
 export function ScrollProgress() {
@@ -24,13 +26,17 @@ export function ScrollProgress() {
   );
 }
 
-export function SiteMotion({ children, routeKey }: SiteMotionProps) {
+export function SiteMotion({ children, routeKey, skipInitialAnimation = false }: SiteMotionProps) {
   const reduceMotion = useReducedMotion();
+  // Pre-rendered pages must render the same first frame on the server and in the browser, before the browser's
+  // reduced-motion setting is known.
+  const [firstRouteKey] = useState(routeKey);
+  const staticFirstFrame = skipInitialAnimation && routeKey === firstRouteKey;
 
   return (
     <>
       <ScrollProgress />
-      <AnimatePresence initial={!reduceMotion} mode="wait">
+      <AnimatePresence initial={!reduceMotion && !skipInitialAnimation} mode="wait">
         <motion.div
           key={routeKey}
           className="min-h-screen"
@@ -43,7 +49,7 @@ export function SiteMotion({ children, routeKey }: SiteMotionProps) {
         </motion.div>
       </AnimatePresence>
 
-      {!reduceMotion && (
+      {!reduceMotion && !staticFirstFrame && (
         <motion.div
           key={`sweep-${routeKey}`}
           aria-hidden="true"
