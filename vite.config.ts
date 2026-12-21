@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 
 // Mirror the static legal-page rewrites locally, including URLs without a trailing slash.
 const legalRoutes = JSON.parse(readFileSync(new URL('./vercel.json', import.meta.url), 'utf8')).rewrites
-  .filter((route: { source: string }) => route.source.startsWith('/figureout') || route.source.startsWith('/mindstrike') || route.source === '/download-axpofit-app') as { source: string; destination: string }[]
+  .filter((route: { source: string }) => route.source.startsWith('/figureout') || route.source === '/download-axpofit-app') as { source: string; destination: string }[]
 // The pre-rendered app pages (scripts/prerender.mjs) exist only in dist, so only `vite preview` maps them.
 const prerenderedRoutes = JSON.parse(readFileSync(new URL('./vercel.json', import.meta.url), 'utf8')).rewrites
   .filter((route: { source: string; destination: string }) => route.destination === `${route.source}/index.html` && !legalRoutes.some(legal => legal.source === route.source)) as { source: string; destination: string }[]

@@ -4,26 +4,6 @@
   "framework": "vite",
   "rewrites": [
     {
-      "source": "/mindstrike",
-      "destination": "/mindstrike/index.html"
-    },
-    {
-      "source": "/mindstrike/privacy",
-      "destination": "/mindstrike/privacy.html"
-    },
-    {
-      "source": "/mindstrike/terms",
-      "destination": "/mindstrike/terms.html"
-    },
-    {
-      "source": "/mindstrike/delete-account",
-      "destination": "/mindstrike/delete-account.html"
-    },
-    {
-      "source": "/mindstrike/support",
-      "destination": "/mindstrike/support.html"
-    },
-    {
       "source": "/figureout",
       "destination": "/figureout/index.html"
     },

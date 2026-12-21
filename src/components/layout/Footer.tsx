@@ -66,7 +66,6 @@ export function Footer() {
               <li><Link href="/expense-tracker-app" className="hover:text-primary transition-colors cursor-pointer">{APPS.tracker.name}</Link></li>
               <li><Link href={APPS.fitness.siteUrl} className="hover:text-primary transition-colors cursor-pointer">{APPS.fitness.name}</Link></li>
               <li><Link href="/axpo-fitness/support" className="hover:text-primary transition-colors cursor-pointer">Axpo Fitness support & legal</Link></li>
-              <li><a href="/mindstrike/support" className="hover:text-primary transition-colors">Mindstrike support & legal</a></li>
               <li><Link href={APPS.collagemagik.siteUrl} className="hover:text-primary transition-colors cursor-pointer">{APPS.collagemagik.name}</Link></li>
               <li><Link href="/collagemagik/support" className="hover:text-primary transition-colors cursor-pointer">CollageMagik support & legal</Link></li>
             </ul>

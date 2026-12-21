@@ -43,6 +43,5 @@ Each app has a working name used on this website and a different store name. Bot
 
 ## Optional
 
-- [Mindstrike support](https://www.axpocreation.com/mindstrike/support): help and privacy for existing players. The app is no longer on the App Store.
 - [About Axpo Labs](https://www.axpocreation.com/about)
 - [Contact](https://www.axpocreation.com/contact): axpolabs@gmail.com
