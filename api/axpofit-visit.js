@@ -1,10 +1,13 @@
 // Phone alert (ntfy) when someone leaves /download-axpofit-app for the App Store or Google Play.
 // public/download-axpofit-app/redirect.js posts here just before the redirect.
 //
-// Vercel environment variables:
-//   NTFY_TOPIC  required. The ntfy topic to publish to; without it nothing is sent.
+// Alerts go to the ntfy topic below; subscribe to it in the ntfy app.
+// Vercel environment variables (all optional):
+//   NTFY_TOPIC  overrides the topic.
 //   NTFY_URL    optional. Your own ntfy server, default https://ntfy.sh.
 //   NTFY_TOKEN  optional. Access token, for a protected topic.
+
+const DEFAULT_TOPIC = "axpofit-dl-6wL7ZklfpdF5UEGssg4jMcPDqVnPp2I28qUeNNdA";
 
 const STORE_NAMES = { ios: "App Store", android: "Google Play" };
 
@@ -104,7 +107,7 @@ export function buildAlert(visit, request) {
 }
 
 export async function POST(request) {
-  const topic = process.env.NTFY_TOPIC;
+  const topic = process.env.NTFY_TOPIC || DEFAULT_TOPIC;
   let visit;
   try {
     visit = JSON.parse((await request.text()).slice(0, 4000));
