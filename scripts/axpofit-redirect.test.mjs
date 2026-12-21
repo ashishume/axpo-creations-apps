@@ -22,11 +22,18 @@ const playApp = (web) =>
   `S.browser_fallback_url=${encodeURIComponent(web)};end`;
 const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)";
 
-function visit(script, { userAgent, search = "", platform = "", maxTouchPoints = 0 }) {
-  const page = { replaced: [], assigned: [], timers: [], tags: [] };
+function visit(script, { userAgent, search = "", platform = "", maxTouchPoints = 0, navigator = {} }) {
+  const page = { replaced: [], assigned: [], timers: [], tags: [], beacons: [] };
   let onClick;
   const window = {
-    navigator: { userAgent, platform, maxTouchPoints },
+    navigator: {
+      userAgent,
+      platform,
+      maxTouchPoints,
+      sendBeacon: (url, blob) => page.beacons.push({ url, blob }) > 0,
+      ...navigator,
+    },
+    screen: { width: 393, height: 852 },
     location: {
       search,
       replace: (url) => page.replaced.push(url),
@@ -40,7 +47,7 @@ function visit(script, { userAgent, search = "", platform = "", maxTouchPoints =
     createElement: () => ({}),
     addEventListener: (_type, handler) => (onClick = handler),
   };
-  runInNewContext(script, { window, document, URLSearchParams });
+  runInNewContext(script, { window, document, URLSearchParams, Blob, Intl });
   page.document = document;
 
   page.events = () => [...(window.dataLayer ?? [])].map((args) => [...args]).filter(([name]) => name === "event");
@@ -130,4 +137,77 @@ test("asks for a tap if the visitor is still on the page", () => {
   assert.equal(page.document.documentElement.className, "redirecting");
   page.timers.forEach((fire) => fire());
   assert.equal(page.document.documentElement.className, "stuck");
+});
+
+const beaconBody = async (page) => JSON.parse(await page.beacons[0].blob.text());
+
+test("tells the alert endpoint which store the visitor went to", async () => {
+  const page = visit(source, { userAgent: SAFARI, search: "?utm_source=qr" });
+  assert.equal(page.beacons.length, 1);
+  assert.equal(page.beacons[0].url, "/api/axpofit-visit");
+  const body = await beaconBody(page);
+  assert.equal(body.store, "ios");
+  assert.equal(body.how, "auto");
+  assert.equal(body.screen, "393x852");
+  assert.deepEqual(body.campaign, { utm_source: "qr" });
+  assert.deepEqual(page.replaced, [IOS_URL]);
+});
+
+test("desktop visitors send no alert until they pick a store", async () => {
+  const page = visit(source, { userAgent: MAC });
+  assert.equal(page.beacons.length, 0);
+  page.click("android");
+  assert.equal((await beaconBody(page)).how, "tap");
+  assert.deepEqual(page.assigned, [PLAY_URL]);
+});
+
+test("waits briefly for the Android model, then redirects either way", async () => {
+  let resolve;
+  const userAgentData = { getHighEntropyValues: () => new Promise((r) => (resolve = r)) };
+  const page = visit(source, { userAgent: ANDROID, navigator: { userAgentData } });
+  assert.deepEqual(page.replaced, [], "holds for the hints");
+  resolve({ model: "Pixel 9", platformVersion: "15.0.0" });
+  await new Promise((r) => setImmediate(r));
+  assert.deepEqual((await beaconBody(page)).hints, { model: "Pixel 9", platformVersion: "15.0.0" });
+  assert.deepEqual(page.replaced, [playApp(PLAY_URL)]);
+  page.timers.forEach((fire) => fire());
+  assert.equal(page.beacons.length, 1, "the timeout does not send a second alert");
+
+  const slow = visit(source, { userAgent: ANDROID, navigator: { userAgentData: { getHighEntropyValues: () => new Promise(() => {}) } } });
+  slow.timers[0]();
+  assert.deepEqual(slow.replaced, [playApp(PLAY_URL)]);
+});
+
+test("still redirects when the alert cannot be sent", () => {
+  const page = visit(source, { userAgent: SAFARI, navigator: { sendBeacon: () => { throw new Error("blocked"); } } });
+  assert.deepEqual(page.replaced, [IOS_URL]);
+});
+
+test("the alert names the device, store, browser and place", async () => {
+  const { buildAlert } = await import("../api/axpofit-visit.js");
+  const request = (ua) =>
+    new Request("https://www.axpocreation.com/api/axpofit-visit", {
+      method: "POST",
+      headers: {
+        "user-agent": ua,
+        "x-vercel-ip-city": "Bengaluru",
+        "x-vercel-ip-country-region": "KA",
+        "x-vercel-ip-country": "IN",
+        "x-forwarded-for": "203.0.113.7, 10.0.0.1",
+      },
+    });
+  const ios = buildAlert({ store: "ios", how: "auto", screen: "393x852", campaign: { utm_source: "qr" } }, request(INSTAGRAM));
+  assert.equal(ios.title, "AxpoFit download: iPhone → App Store");
+  assert.match(ios.message, /Device: iPhone · iOS 18\.0/);
+  assert.match(ios.message, /Browser: Instagram/);
+  assert.match(ios.message, /Location: Bengaluru, KA, IN/);
+  assert.match(ios.message, /IP: 203\.0\.113\.7/);
+  assert.match(ios.message, /Campaign: utm_source=qr/);
+
+  const chrome = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36";
+  const android = buildAlert({ store: "android", how: "tap", hints: { model: "SM-S928B", platformVersion: "15.0.0" } }, request(chrome));
+  assert.equal(android.title, "AxpoFit download: SM-S928B → Google Play");
+  assert.match(android.message, /Android 15\.0\.0/);
+  assert.match(android.message, /Browser: Chrome/);
+  assert.match(android.message, /tapped the store button/);
 });

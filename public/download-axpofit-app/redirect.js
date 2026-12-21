@@ -19,6 +19,8 @@
   var MAX_WAIT_MS = 2000; // Never hold the visitor longer than this if Google is slow or blocked.
   var IOS_FALLBACK_MS = 2500; // Then try the App Store web link if the app link did nothing.
   var STUCK_MS = 3000; // Then ask the visitor to tap: a tap opens the store where a redirect may not.
+  var ALERT_URL = "/api/axpofit-visit"; // Sends Ashish an ntfy alert (api/axpofit-visit.js).
+  var HINTS_WAIT_MS = 300; // Most to wait for Android's device model before leaving.
 
   var query = new URLSearchParams(window.location.search);
 
@@ -93,6 +95,50 @@
     window.setTimeout(once, MAX_WAIT_MS);
   }
 
+  // Tells the server which store this visitor is going to, for the ntfy alert, then calls `then`.
+  // Never blocks the redirect: failures are ignored and the wait for device hints is capped.
+  function notify(store, how, then) {
+    var nav = window.navigator;
+    var done = false;
+    function send(hints) {
+      if (done) return;
+      done = true;
+      try {
+        var campaign = {};
+        CAMPAIGN_KEYS.forEach(function (key) {
+          if (query.get(key)) campaign[key] = query.get(key);
+        });
+        var screen = window.screen;
+        var body = JSON.stringify({
+          store: store,
+          how: how,
+          hints: hints || {},
+          touch: nav.maxTouchPoints > 1,
+          screen: screen ? screen.width + "x" + screen.height : "",
+          language: nav.language || "",
+          timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+          referrer: document.referrer || "",
+          campaign: campaign,
+        });
+        if (!(nav.sendBeacon && nav.sendBeacon(ALERT_URL, new Blob([body], { type: "application/json" })))) {
+          window.fetch(ALERT_URL, { method: "POST", body: body, keepalive: true, headers: { "Content-Type": "application/json" } });
+        }
+      } catch (error) {
+        // The alert is a nice-to-have; the visitor still goes to the store.
+      }
+      then();
+    }
+    var data = nav.userAgentData;
+    if (data && data.getHighEntropyValues) {
+      window.setTimeout(send, HINTS_WAIT_MS);
+      data.getHighEntropyValues(["model", "platformVersion"]).then(send, function () {
+        send();
+      });
+    } else {
+      send();
+    }
+  }
+
   if (GOOGLE_ADS.tagId) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () {
@@ -112,9 +158,11 @@
     if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     var store = link.getAttribute("data-store");
-    trackThen(store, function () {
-      openStore(store, function (url) {
-        window.location.assign(url);
+    notify(store, "tap", function () {
+      trackThen(store, function () {
+        openStore(store, function (url) {
+          window.location.assign(url);
+        });
       });
     });
   });
@@ -122,9 +170,11 @@
   var detected = detectStore();
   if (detected) {
     document.documentElement.className = "redirecting";
-    trackThen(detected, function () {
-      openStore(detected, function (url) {
-        window.location.replace(url);
+    notify(detected, "auto", function () {
+      trackThen(detected, function () {
+        openStore(detected, function (url) {
+          window.location.replace(url);
+        });
       });
     });
   }

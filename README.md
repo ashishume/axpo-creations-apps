@@ -74,6 +74,15 @@ Ads (iOS store click and Android store click, counting **One** per click) and pu
 the tag ID and the two labels in `public/download-axpofit-app/redirect.js`. Until
 then the link redirects without loading anything from Google.
 
+Each store redirect (automatic, or a tap on a store button) also sends an ntfy
+phone alert through `api/axpofit-visit.js`: device and OS (the Android model comes
+from client hints), browser or in-app browser, store, approximate location and IP
+from Vercel, screen, language, time zone, referrer and `utm_*`. Set `NTFY_TOPIC` in
+the Vercel project's environment variables (optionally `NTFY_URL` and
+`NTFY_TOKEN`) and redeploy; without it no alert is sent. Desktop visitors who stay
+on the page send nothing. Put `?utm_source=qr` in a QR code's link to tell scans
+apart from shared links in the alert.
+
 - These conversions count store visits, not installs or sign-ins. Those need
   analytics inside the apps.
 - Google Ads can disapprove an ad whose final URL redirects to another domain
