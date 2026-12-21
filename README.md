@@ -82,6 +82,9 @@ then the link redirects without loading anything from Google.
 
 ## Mindstrike App Store pages
 
+Mindstrike was removed from the App Store in December 2026 and is no longer promoted on
+the site. Keep its pages for existing players: privacy, support and account deletion.
+
 Mindstrike has its own static pages, separate from Axpo Tracker's policies:
 
 - Marketing: https://www.axpocreation.com/mindstrike

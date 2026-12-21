@@ -16,12 +16,6 @@ export const APPS = {
     /** Device-aware store link with Google Ads conversions (public/download-axpofit-app). */
     downloadUrl: "/download-axpofit-app",
   },
-  mindstrike: {
-    name: "Mindstrike",
-    iosUrl: "https://apps.apple.com/us/app/mindstrike-arena-for-minds/id6813953183",
-    /** Static marketing page served from public/mindstrike (not an SPA route). */
-    siteUrl: "/mindstrike",
-  },
   collagemagik: {
     name: "CollageMagik",
     /** App Store listing "Collage Magic: Photo & Editor" (bundle com.axpo.collagemagik). */

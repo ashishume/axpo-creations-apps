@@ -4,7 +4,6 @@ import { Hero } from "@/components/sections/Hero";
 import { Features } from "@/components/sections/Features";
 import { Founders } from "@/components/sections/Founders";
 import { MetaAdsCarousel } from "@/components/sections/MetaAdsCarousel";
-import { MindstrikeShowcase } from "@/components/sections/MindstrikeShowcase";
 import { FitnessShowcase } from "@/components/sections/FitnessShowcase";
 import { CollageMagikShowcase } from "@/components/sections/CollageMagikShowcase";
 
@@ -17,7 +16,6 @@ export default function Home() {
         <Features />
         <MetaAdsCarousel />
         <FitnessShowcase />
-        <MindstrikeShowcase />
         <CollageMagikShowcase />
         <Founders />
       </main>

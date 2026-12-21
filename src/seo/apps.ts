@@ -20,11 +20,11 @@ export const PUBLISHER = {
 
 /** Values in index.html; useSeo puts these back when an app page unmounts. */
 export const SITE_DEFAULTS = {
-  title: "Axpo Labs | Axpo Money, Axpo Fitness, Mindstrike & CollageMagik",
+  title: "Axpo Labs | Axpo Money, Axpo Fitness & CollageMagik",
   description:
-    "Axpo Labs builds simple, thoughtful mobile apps: Axpo Money for expenses, shared bills and lending records, Axpo Fitness for AI workout and meal plans, Mindstrike for 90-second maths duels and CollageMagik for photo and video collages.",
+    "Axpo Labs builds simple, thoughtful mobile apps: Axpo Money for expenses, shared bills and lending records, Axpo Fitness for AI workout and meal plans, and CollageMagik for photo and video collages.",
   socialDescription:
-    "Axpo Money for expenses and shared bills, Axpo Fitness for workouts and meals, Mindstrike for quick-fire maths duels and CollageMagik for photo and video collages. Mobile apps by Axpo Labs.",
+    "Axpo Money for expenses and shared bills, Axpo Fitness for workouts and meals, and CollageMagik for photo and video collages. Mobile apps by Axpo Labs.",
   image: `${SITE_ORIGIN}/og-apps.jpg`,
 } as const;
 

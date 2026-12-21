@@ -48,16 +48,6 @@ const heroApps = [
     ring: "hover:border-emerald-300/40",
   },
   {
-    id: "mindstrike",
-    name: APPS.mindstrike.name,
-    tagline: "90-second maths duels",
-    platforms: "iPhone",
-    iconSrc: "/mindstrike/icon.png",
-    screenSrc: "/assets/hero/mindstrike-arena.jpg",
-    screenAlt: "Mindstrike Arena screen with the ranked duel and a quick maths warm-up",
-    ring: "hover:border-teal-300/40",
-  },
-  {
     id: "collagemagik",
     name: APPS.collagemagik.name,
     tagline: "Photo & video collages",
@@ -94,7 +84,7 @@ function PhoneFrame({ src, alt, className }: { src: string; alt: string; classNa
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
-  const [axpo, fitness, , collagemagik] = heroApps;
+  const [axpo, fitness, collagemagik] = heroApps;
   const heroPhones = [
     { ...axpo, float: -10, shadow: "" },
     { ...fitness, float: -8, shadow: "shadow-emerald-950/60" },
@@ -174,11 +164,11 @@ export function Hero() {
               Axpo Labs • Apps for iPhone & Android
             </motion.span>
             <motion.h1 variants={heroItem} className="mb-6 text-4xl font-bold leading-tight tracking-tight text-white md:text-6xl">
-              Apps for your money, body,{" "}
-              <span className="bg-gradient-to-r from-violet-300 via-fuchsia-300 to-teal-300 bg-clip-text text-transparent">mind and memories</span>
+              Apps for your money,{" "}
+              <span className="bg-gradient-to-r from-violet-300 via-fuchsia-300 to-teal-300 bg-clip-text text-transparent">body and memories</span>
             </motion.h1>
             <motion.p variants={heroItem} className="mx-auto mb-8 max-w-xl text-lg leading-relaxed text-slate-300 md:text-xl lg:mx-0">
-              Track and split every expense with Axpo Money, train and eat smarter with Axpo Fitness, sharpen your maths in Mindstrike duels, and turn photos and videos into collages that move with CollageMagik. Simple, thoughtful apps for every day.
+              Track and split every expense with Axpo Money, train and eat smarter with Axpo Fitness, and turn photos and videos into collages that move with CollageMagik. Simple, thoughtful apps for every day.
             </motion.p>
 
             <motion.div variants={heroItem} className="flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
@@ -208,7 +198,7 @@ export function Hero() {
             </motion.div>
 
             {/* App shortcuts */}
-            <motion.ul variants={heroItem} className="mx-auto mt-10 grid max-w-2xl gap-3 sm:grid-cols-2 md:grid-cols-4 lg:mx-0">
+            <motion.ul variants={heroItem} className="mx-auto mt-10 grid max-w-2xl gap-3 sm:grid-cols-3 lg:mx-0">
               {heroApps.map((app) => (
                 <li key={app.id}>
                   <motion.a

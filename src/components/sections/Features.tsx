@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Check, ArrowRight, Sparkles, Brain, Dumbbell, Images, LayoutGrid } from "lucide-react";
+import { Check, ArrowRight, Sparkles, Dumbbell, Images, LayoutGrid } from "lucide-react";
 import { APPS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -90,33 +90,6 @@ const products: ProductCard[] = [
       check: "text-emerald-500",
       hover: "hover:shadow-emerald-500/10 hover:border-emerald-500/30",
       logoShadow: "drop-shadow-[0_8px_18px_rgba(10,69,66,0.30)]",
-    },
-  },
-  {
-    id: "mindstrike",
-    title: APPS.mindstrike.name,
-    tagline: "Arena for minds",
-    description:
-      "Quick maths challenges for iPhone. Step into a 90-second ranked duel or practise at your own pace, and follow your progress one session at a time.",
-    logoSrc: "/mindstrike/icon.png",
-    category: { label: "Game • Puzzle", icon: Brain },
-    platforms: "iPhone • iOS 17+",
-    features: [
-      "90-second ranked maths duels with live players or simulated opponents",
-      "Climb seven leagues as your Power Rating grows",
-      "Solo practice: five difficulties, 30–120 second timers & personal bests",
-      "Six colour themes, avatars, training goals, music & haptics",
-    ],
-    actions: [
-      { label: "App Store", href: APPS.mindstrike.iosUrl, kind: "external", className: "bg-teal-600 hover:bg-teal-700" },
-      { label: "Learn more", href: APPS.mindstrike.siteUrl, kind: "page", variant: "outline" },
-    ],
-    accent: {
-      glow: "from-teal-400/20 to-amber-300/10",
-      badge: "bg-teal-600 hover:bg-teal-600",
-      check: "text-teal-500",
-      hover: "hover:shadow-teal-500/10 hover:border-teal-500/30",
-      logoShadow: "drop-shadow-[0_8px_18px_rgba(21,124,112,0.28)]",
     },
   },
   {

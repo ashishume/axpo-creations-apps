@@ -16,7 +16,7 @@ export default function About() {
           >
             <h1 className="text-4xl md:text-5xl font-heading font-bold mb-6">About AxpoCreation</h1>
             <p className="text-lg text-muted-foreground">
-              We are the team behind Axpo Money, Axpo Fitness, Mindstrike and CollageMagik: simple, thoughtful apps for your money, your body, your mind and your memories.
+              We are the team behind Axpo Money, Axpo Fitness and CollageMagik: simple, thoughtful apps for your money, your body and your memories.
             </p>
           </motion.div>
 
@@ -25,7 +25,7 @@ export default function About() {
              <div>
                <h2 className="text-3xl font-bold mb-4">Our Mission</h2>
                <p className="text-muted-foreground leading-relaxed mb-6">
-                 Our mission is to make everyday life a little easier: helping people understand their spending and shared expenses, build workout and meal routines they can stick to, and keep their minds sharp, without unnecessary complexity.
+                 Our mission is to make everyday life a little easier: helping people understand their spending and shared expenses, build workout and meal routines they can stick to, and turn their photos and videos into something worth sharing, without unnecessary complexity.
                </p>
                <h2 className="text-3xl font-bold mb-4">Our Vision</h2>
                <p className="text-muted-foreground leading-relaxed">
