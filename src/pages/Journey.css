@@ -64,12 +64,13 @@
 .j-scene {
   position: absolute;
   z-index: -2;
-  left: 70%;
+  left: 56%;
   top: 48%;
   transform: translate(-70%, -48%);
   height: max(100%, 62.5vw);
   max-width: none;
   width: auto;
+  mask-image: linear-gradient(to left, transparent, #000 14%);
 }
 .j-sky,
 .j-hero:after {
@@ -89,6 +90,53 @@
   height: 2px;
   box-shadow: 0 0 6px white;
   border-radius: 50%;
+}
+.j-reel {
+  position: absolute;
+  z-index: 1;
+  right: var(--pad);
+  top: calc(50% + 26px);
+  translate: 0 -50%;
+  height: min(76svh, 760px, 54vw);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 30px;
+  border: 1px solid #ffffff38;
+  background: #0b0b0b;
+  box-shadow: 0 30px 90px #000c, 0 0 70px #ffffff14;
+}
+.j-clip {
+  position: relative;
+  height: 100%;
+}
+.j-clip video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* The whole clip is the pause / play control. */
+.j-clip button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: white;
+  cursor: pointer;
+}
+.j-clip button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -6px;
+}
+.j-clip button svg {
+  box-sizing: content-box;
+  padding: 19px 17px 19px 21px;
+  border-radius: 50%;
+  background: #0009;
+  border: 1px solid #ffffff55;
 }
 .j-location {
   bottom: 5%;
@@ -125,10 +173,9 @@
 .journey h1 {
   font-size: clamp(64px, 8vw, 150px);
 }
-.j-intro .j-question {
-  font-weight: 600;
-  color: white;
-  margin-bottom: 12px;
+/* Two lines on a laptop, so the name stays clear of the moon. */
+.journey h1 em {
+  display: block;
 }
 .journey p {
   font-size: 16px;
@@ -136,11 +183,13 @@
   color: #bdbdbd;
 }
 .j-intro p {
-  max-width: min(40vw, 40ch);
+  max-width: min(42vw, 17em);
   text-wrap: balance;
-  font-size: clamp(17px, 1.35vw, 22px);
-  color: #ddd;
-  line-height: 1.55;
+  font:
+    400 clamp(26px, 2.7vw, 48px)/1.28 Georgia,
+    serif;
+  letter-spacing: -0.02em;
+  color: #eee;
 }
 .j-button {
   margin-top: 34px;
@@ -205,43 +254,71 @@
   border-radius: 50%;
 }
 #apps {
+  /* The clip takes whatever height is left, so the section always fits one screen. */
+  --clip: max(260px, min(100svh - 260px, 32vw));
+  min-height: 100svh;
+  padding: 40px var(--pad);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5vw;
+  align-items: center;
   background:
     linear-gradient(#060606, #06060688, #060606),
     url(/journey.webp) center / cover;
 }
-.j-grid {
-  margin-top: 55px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+#apps h2 {
+  font-size: clamp(44px, 5.4vw, 92px);
+  margin: 0;
 }
-.j-grid article {
-  position: relative;
+#apps h2 em {
+  display: block;
+}
+.j-apps {
   display: flex;
-  gap: 9px;
-  flex-direction: column;
-  align-items: start;
-  border-radius: 28px;
-  padding: clamp(24px, 3vw, 60px);
-  background-color: #111a;
+  gap: clamp(16px, 2vw, 34px);
 }
-.j-grid img {
+.j-apps article {
+  width: calc(var(--clip) * 9 / 16);
+}
+.j-apps article:nth-child(2) {
+  translate: 0 22px;
+}
+.j-apps .j-clip {
+  height: var(--clip);
+  border-radius: 26px;
+  overflow: hidden;
+  background: #111;
+  box-shadow:
+    0 0 0 1px #ffffff38,
+    0 24px 60px #000b;
+}
+.journey .j-apps h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 23px;
+  margin: 18px 0 4px;
+  white-space: nowrap;
+}
+.j-apps h3 img {
   border-radius: 23%;
-  aspect-ratio: 1;
-  object-fit: cover;
+}
+.journey .j-apps p {
+  font-size: 15px;
+  line-height: 1.4;
+  color: #ccc;
+  min-height: 2.8em;
 }
 .j-stores {
-  margin-top: auto;
-  padding-top: 20px;
+  margin-top: 12px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 .j-stores a {
   min-height: 44px;
-  padding: 0 12px;
-  gap: 5px;
-  font-size: 14px;
+  padding: 0 13px;
+  white-space: nowrap;
+  font-size: 13px;
   font-weight: 500;
   border: 1px solid #ffffff40;
   border-radius: 24px;
@@ -252,56 +329,121 @@
   font-size: 14px;
   line-height: 44px;
 }
-/* A single store link makes the entire card tappable. */
-.j-stores a:only-child::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 28px;
-}
 .j-stores a:hover, .j-stores a:focus-visible {
   background: #ffffff26;
 }
-.journey footer {
-  text-align: center;
-  background: linear-gradient(#060606, #060606cb, #06060688), url(/journey.webp) 70% center / cover;
+#connect {
+  --lamp: clamp(92px, min(19svh, 12vw), 158px);
+  min-height: 100svh;
+  padding: 50px var(--pad) 30px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 1fr auto;
+  gap: 24px 6vw;
+  align-items: center;
+  background:
+    linear-gradient(#060606, #060606b0 40%, #060606e0),
+    url(/journey.webp) 70% center / cover;
 }
-.journey footer p {
-  max-width: 48ch;
-  margin: auto;
-  text-wrap: pretty;
-  color: #eee;
+#connect h2 {
+  margin: 0 0 20px;
 }
-.journey .j-chat {
-  padding: 14px 28px;
-  gap: 20px;
-  margin-top: 28px;
-  background-color: #0009;
-  text-align: left;
+#connect p {
+  max-width: 20em;
+  font:
+    400 clamp(19px, 1.7vw, 27px)/1.45 Georgia,
+    serif;
+  color: #ddd;
+  text-wrap: balance;
+}
+/* A traffic light: each lamp is one way to reach me. */
+.j-signal {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+}
+.j-signal:before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--lamp) + 36px);
+  border-radius: 46px;
+  background: linear-gradient(100deg, #2b2b2b, #121212 60%, #0a0a0a);
+  box-shadow:
+    inset 0 0 0 1px #ffffff2e,
+    0 30px 80px #000;
+}
+.j-signal a {
+  position: relative;
+  gap: clamp(30px, 3.4vw, 52px);
+  --glow: 255 69 58;
+}
+.j-signal .j-amber {
+  --glow: 255 184 28;
+  --turn: -6s;
+}
+.j-signal .j-green {
+  --glow: 48 209 88;
+  --turn: -3s;
+}
+.j-signal i {
+  flex: none;
+  width: var(--lamp);
+  height: var(--lamp);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #000c;
+  background:
+    radial-gradient(circle at 35% 28%, #fff8, transparent 34%),
+    radial-gradient(circle, #0000 52%, #0006 72%),
+    rgb(var(--glow));
+  box-shadow:
+    inset 0 0 0 5px #0007,
+    0 0 60px rgb(var(--glow) / 0.5);
+  transition: filter 0.4s;
+}
+.j-signal span {
+  min-width: 11em;
+}
+.j-signal small {
+  display: block;
+  font-size: 14px;
+  color: #bbb;
+}
+.j-signal small:first-child {
+  color: rgb(var(--glow));
   font-weight: 600;
 }
-.j-chat small {
-  display: block;
-  font-weight: 400;
-  color: #ddd;
-}
-.journey footer div .j-button {
-  background-color: #0009;
-  margin-top: 16px;
-}
-.journey footer div {
+.j-signal strong {
   display: flex;
-  justify-content: center;
-  gap: 12px;
+  align-items: center;
+  gap: 8px;
+  font:
+    400 clamp(27px, 2.6vw, 42px)/1.3 Georgia,
+    serif;
+  letter-spacing: -0.02em;
 }
-.journey footer > a[href="#start"] {
-  margin-top: 74px;
+.j-signal svg {
+  transition: translate 0.3s;
+}
+.j-signal a:hover strong svg {
+  translate: 4px -4px;
+}
+.j-signal a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 6px;
+  border-radius: 60px;
+}
+#connect > a {
+  grid-column: 1 / -1;
+  justify-self: center;
   font-size: 14px;
   color: #ccc;
   padding: 12px;
 }
 @media (max-width: 900px) {
-  .j-grid,
   #career {
     grid-template-columns: 1fr;
   }
@@ -313,15 +455,65 @@
     padding: 0 0 56px 26px;
   }
 }
+/* Small laptops and landscape tablets: heading above the clips. */
+@media (min-aspect-ratio: 11/10) and (max-width: 1180px) {
+  #apps {
+    --clip: max(240px, min(100svh - 330px, 42vw));
+    grid-template-columns: auto;
+    justify-content: center;
+    align-content: center;
+    gap: 24px;
+  }
+  #apps h2 em {
+    display: inline;
+  }
+  .j-stores svg {
+    display: none;
+  }
+}
 @media (max-aspect-ratio: 11/10), (max-width: 740px) {
   .journey {
     --pad: 5vw;
   }
   .j-hero {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     text-align: center;
-    padding-top: max(104px, 14svh);
+    padding-bottom: max(26px, 3.5svh);
     min-height: 568px;
+  }
+  .j-hero:after,
+  .j-scene,
+  .j-sky {
+    display: none;
+  }
+  .j-reel {
+    inset: 0;
+    z-index: -1;
+    height: auto;
+    aspect-ratio: auto;
+    translate: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .j-reel:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      #000a,
+      #0000 24%,
+      #0000 40%,
+      #000a 60%,
+      #060606e6 80%,
+      #060606
+    );
+  }
+  .j-reel button {
+    padding-bottom: 38svh;
   }
   .journey header {
     top: 22px;
@@ -341,42 +533,114 @@
     padding: 0 9px;
     gap: 3px;
   }
-  .j-scene {
-    top: auto;
-    bottom: 0;
-    left: 50%;
-    height: 65%;
-    transform: translateX(-70%);
-    mask-image:
-      linear-gradient(transparent, #000 22%),
-      linear-gradient(to left, transparent, #000 14%);
-    mask-composite: intersect;
-  }
   .j-label {
     font-size: 10px;
   }
   .j-location {
     display: none;
   }
+  .journey h1 em {
+    display: inline;
+  }
   .journey h1 {
-    font-size: clamp(44px, min(15.5vw, 8.8svh), 100px);
-    margin: 12px 0 18px;
+    font-size: clamp(48px, min(14.5vw, 9svh), 104px);
+    margin: 0 0 12px;
   }
   .j-intro p {
-    max-width: 36ch;
-    font-size: 16px;
+    max-width: 15em;
+    font-size: clamp(23px, min(6.6vw, 3.6svh), 42px);
     margin: auto;
   }
   .j-intro .j-button {
-    position: absolute;
-    bottom: 5%;
-    left: 50%;
-    transform: translateX(-50%);
+    margin-top: 20px;
     white-space: nowrap;
     background-color: #1119;
   }
   .j-button {
     padding: 14px 18px;
+  }
+  #apps {
+    --clip: max(240px, min(100svh - 272px, 120vw));
+    /* Each slide is a little narrower than the screen, so the next one peeks in. */
+    --slide: max(calc(var(--clip) * 9 / 16), 236px);
+    padding: 26px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    text-align: center;
+  }
+  #apps h2 {
+    font-size: clamp(32px, 10vw, 60px);
+    white-space: nowrap;
+  }
+  #apps h2 em {
+    display: inline;
+  }
+  .j-apps {
+    align-self: stretch;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 4px calc(50vw - var(--slide) / 2);
+  }
+  .j-apps::-webkit-scrollbar {
+    display: none;
+  }
+  .j-apps article {
+    flex: none;
+    width: var(--slide);
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  .j-apps article:nth-child(2) {
+    translate: none;
+  }
+  .j-apps .j-clip {
+    width: calc(var(--clip) * 9 / 16);
+    margin: auto;
+  }
+  .journey .j-apps h3,
+  .j-stores {
+    justify-content: center;
+  }
+  .journey .j-apps h3 {
+    margin-top: 14px;
+  }
+  .journey .j-apps p {
+    min-height: 0;
+    margin: 0 -10px;
+  }
+  #connect {
+    --lamp: clamp(84px, min(15.5svh, 27vw), 170px);
+    grid-template-columns: auto;
+    grid-template-rows: none;
+    align-content: center;
+    justify-content: center;
+    text-align: center;
+    gap: 30px;
+    padding: 34px var(--pad) 18px;
+  }
+  .j-signal {
+    text-align: left;
+    justify-self: center;
+  }
+  .j-signal span {
+    min-width: 0;
+  }
+  .j-signal strong {
+    font-size: clamp(24px, 4.6vw, 40px);
+    white-space: nowrap;
+  }
+  .j-signal small {
+    font-size: clamp(14px, 2.2vw, 18px);
+  }
+  #connect h2 {
+    margin-bottom: 10px;
+  }
+  #connect p {
+    margin: auto;
   }
 }
 @media (max-width: 360px) {
@@ -394,6 +658,27 @@
   from {
     opacity: 0;
     translate: 0 25px;
+  }
+}
+@keyframes j-slide {
+  0%,
+  100% {
+    scale: 0.82;
+    opacity: 0.35;
+  }
+  50% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes j-lamp {
+  0%,
+  31% {
+    filter: none;
+  }
+  35%,
+  96% {
+    filter: brightness(0.38) saturate(0.7);
   }
 }
 @keyframes j-star {
@@ -420,10 +705,23 @@
   .j-sky i {
     animation: j-star 3s infinite alternate;
   }
+  /* Red, amber, green: one lamp is lit at a time. */
+  .j-signal i {
+    animation: j-lamp 9s var(--turn, 0s) infinite both;
+  }
+  .j-signal a:hover i,
+  .j-signal a:focus-visible i {
+    animation: none;
+  }
   @supports (animation-timeline: view()) {
+    @media (max-aspect-ratio: 11/10), (max-width: 740px) {
+      .j-apps article {
+        animation: j-slide linear both;
+        animation-timeline: view(inline);
+      }
+    }
     .journey li,
-    .j-grid article,
-    .journey footer h2 {
+    #connect h2 {
       animation: j-rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 80%;
@@ -433,26 +731,5 @@
       animation-timeline: view();
       animation-range: exit 0% exit 100%;
     }
-  }
-}
-@media (max-height: 740px) and (max-width: 740px),
-  (max-height: 740px) and (max-aspect-ratio: 11/10) {
-  .j-hero {
-    padding-top: 82px;
-  }
-  .journey h1 {
-    font-size: clamp(46px, 8svh, 59px);
-    margin: 7px 0 12px;
-  }
-  .j-intro p {
-    font-size: 14px;
-    max-width: 36ch;
-    line-height: 1.4;
-  }
-  .j-scene {
-    height: 60%;
-  }
-  .j-intro .j-button {
-    bottom: 3%;
   }
 }

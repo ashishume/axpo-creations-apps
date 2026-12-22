@@ -5,6 +5,9 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
+/** The journey is a full page load, so it opens at its top from its pre-rendered HTML. */
+const linkTag = (href: string) => (href === "/journey" ? "a" : Link);
+
 export function Navbar() {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
@@ -15,6 +18,7 @@ export function Navbar() {
     { name: "Apps", href: "/products" },
     { name: "Axpo Money", href: "/expense-tracker-app" },
     { name: "Fitness", href: "/axpo-fitness" },
+    { name: "Journey", href: "/journey" },
     { name: "About Us", href: "/about" },
     { name: "Contact", href: "/contact" },
   ];
@@ -33,13 +37,15 @@ export function Navbar() {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-4 lg:gap-8">
-          {navLinks.map((link) => (
+          {navLinks.map((link) => {
+            const NavLink = linkTag(link.href);
+            return (
             <motion.div
               key={link.href}
               whileHover={reduceMotion ? undefined : { y: -2 }}
               whileTap={reduceMotion ? undefined : { scale: 0.96 }}
             >
-              <Link
+              <NavLink
                 href={link.href}
                 className={cn(
                   "relative py-5 text-sm font-medium transition-colors hover:text-white cursor-pointer",
@@ -50,9 +56,10 @@ export function Navbar() {
                 )}
               >
                 {link.name}
-              </Link>
+              </NavLink>
             </motion.div>
-          ))}
+            );
+          })}
           <motion.div
             whileHover={reduceMotion ? undefined : { y: -2, scale: 1.02 }}
             whileTap={reduceMotion ? undefined : { scale: 0.97 }}
@@ -96,14 +103,16 @@ export function Navbar() {
             transition={{ duration: reduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
             className="md:hidden absolute top-16 left-0 w-full origin-top bg-slate-950 border-b border-white/10 p-4 flex flex-col gap-2 shadow-xl"
           >
-            {navLinks.map((link, index) => (
+            {navLinks.map((link, index) => {
+              const NavLink = linkTag(link.href);
+              return (
               <motion.div
                 key={link.href}
                 initial={reduceMotion ? false : { opacity: 0, x: -12 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: reduceMotion ? 0 : 0.04 + index * 0.045 }}
               >
-                <Link
+                <NavLink
                   href={link.href}
                   className={cn(
                     "block text-base font-medium p-3 rounded-md hover:bg-white/5 transition-colors cursor-pointer",
@@ -112,9 +121,10 @@ export function Navbar() {
                   onClick={() => setIsOpen(false)}
                 >
                   {link.name}
-                </Link>
+                </NavLink>
               </motion.div>
-            ))}
+              );
+            })}
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}

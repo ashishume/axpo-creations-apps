@@ -9,12 +9,15 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpRight,
+  Github,
+  Linkedin,
   MapPin,
   MessageCircle,
   Orbit,
 } from "lucide-react";
 import { journey } from "@/seo/apps";
 import { useSeo } from "@/seo/useSeo";
+import JourneyClip from "./JourneyClip";
 import "./Journey.css";
 
 const stops = [
@@ -51,19 +54,55 @@ const apps = [
     "AxpoFit",
     APPS.fitness,
     "/axpo-fitness-icon.png",
-    "Plan a workout around the equipment you have, then log lunch with a photo.",
+    "Workouts built around the equipment you have.",
+    "journey-app-fit",
+    "Trainers doing deadlifts, pull-ups, presses, rows and curls in a gym",
   ],
   [
     "AxpoMoney",
     APPS.tracker,
     "/axpo-logo.png",
-    "Split a dinner bill, keep track of who paid and settle up with friends.",
+    "Split the trip, then settle up with friends.",
+    "journey-app-money",
+    "Settling a shared trip in the AxpoMoney Splitter",
   ],
   [
     "Collage Magic",
     APPS.collagemagik,
     "/collagemagik/apple-touch-icon.png",
-    "Bring photos and video clips from a trip together in one moving collage.",
+    "Photos and videos in one moving collage.",
+    "journey-app-collage",
+    "Travel videos and photos being dropped into one collage",
+  ],
+] as const;
+
+const signals = [
+  [
+    "red",
+    "Stopped?",
+    "WhatsApp me",
+    "+91 8557098095",
+    "https://wa.me/918557098095",
+    "whatsapp",
+    MessageCircle,
+  ],
+  [
+    "amber",
+    "Slowing down?",
+    "LinkedIn",
+    "Let’s talk work",
+    "https://www.linkedin.com/in/ashishume/",
+    "linkedin",
+    Linkedin,
+  ],
+  [
+    "green",
+    "Home already?",
+    "GitHub",
+    "See what I’m building",
+    "https://github.com/ashishume",
+    "github",
+    Github,
   ],
 ] as const;
 
@@ -95,6 +134,14 @@ export default function Journey() {
             />
           ))}
         </div>
+        <div className="j-reel">
+          <JourneyClip
+            name="journey-loop"
+            av1="av01.0.05M.08"
+            threshold={0.2}
+            label="Travel clips from Himachal, Sikkim, North Bengal and Goa"
+          />
+        </div>
         <header>
           <a href="/" className="j-logo">
             <Orbit size={28} strokeWidth={1.4} />
@@ -110,40 +157,33 @@ export default function Journey() {
         </header>
         <div className="j-intro">
           <h1>
-            Hello <em>there.</em>
+            Hi, I’m <em>Ashish.</em>
           </h1>
-          <p className="j-question">
-            You scanned this from your car, didn’t you?
-          </p>
-          <p>
-            I’m Ashish Debnath. While traffic stands still, let me take you on a
-            little detour. Who knows? I might be able to help you someday.
-          </p>
+          <p>While traffic stands still, take a little detour with me.</p>
           <a
             className="j-button j-glass"
             href="#apps"
             onClick={() => trackJourney("journey_start")}
           >
-            Scroll through my journey <ArrowDown size={18} />
+            Start the detour <ArrowDown size={18} />
           </a>
         </div>
         <div className="j-location">
           <MapPin size={15} /> Bengaluru, India
         </div>
       </section>
-      <section id="apps" className="j-section">
-        <div className="j-label">
-          <span />
-          01 / Axpo Labs
-        </div>
+      <section id="apps">
         <h2>
           Following my <em>passion</em>
         </h2>
-        <div className="j-grid">
-          {apps.map(([name, app, icon, story]) => (
-            <article key={name} className="j-glass">
-              <img loading="lazy" width="68" height="68" alt="" src={icon} />
-              <h3>{name}</h3>
+        <div className="j-apps">
+          {apps.map(([name, app, icon, story, clip, label]) => (
+            <article key={name}>
+              <JourneyClip name={clip} label={label} />
+              <h3>
+                <img loading="lazy" width="30" height="30" alt="" src={icon} />
+                {name}
+              </h3>
               <p>{story}</p>
               <div className="j-stores">
                 {platform !== "android" && app.iosUrl && (
@@ -204,43 +244,33 @@ export default function Journey() {
           ))}
         </ol>
       </section>
-      <footer id="connect" className="j-section">
-        <h2>
-          Still in <em>traffic?</em>
-        </h2>
-        <p>
-          If you scanned my QR code because you were bored in traffic, say hi on
-          WhatsApp when you’re safely parked. I’d love to know which signal
-          brought us together.
-        </p>
-        <a
-          className="j-glass j-chat"
-          onClick={() => trackJourney("contact_click", { method: "whatsapp" })}
-          href="https://wa.me/918557098095"
-        >
-          <MessageCircle size={23} />
-          <span>
-            WhatsApp me<small>+91 8557098095</small>
-          </span>
-          <ArrowUpRight size={18} />
-        </a>
+      <footer id="connect">
         <div>
-          <a
-            className="j-button j-glass"
-            onClick={() =>
-              trackJourney("contact_click", { method: "linkedin" })
-            }
-            href="https://www.linkedin.com/in/ashishume/"
-          >
-            LinkedIn <ArrowUpRight size={16} />
-          </a>
-          <a
-            className="j-button j-glass"
-            onClick={() => trackJourney("contact_click", { method: "github" })}
-            href="https://github.com/ashishume"
-          >
-            GitHub <ArrowUpRight size={16} />
-          </a>
+          <h2>
+            Still in <em>traffic?</em>
+          </h2>
+          <p>Say hi, and tell me which signal brought us together.</p>
+        </div>
+        <div className="j-signal">
+          {signals.map(([light, when, title, detail, href, method, Icon]) => (
+            <a
+              key={light}
+              className={"j-" + light}
+              href={href}
+              onClick={() => trackJourney("contact_click", { method })}
+            >
+              <i aria-hidden="true">
+                <Icon size={34} strokeWidth={1.7} />
+              </i>
+              <span>
+                <small>{when}</small>
+                <strong>
+                  {title} <ArrowUpRight size={20} aria-hidden="true" />
+                </strong>
+                <small>{detail}</small>
+              </span>
+            </a>
+          ))}
         </div>
         <a href="#start">
           Back to the start <ArrowUp size={16} />

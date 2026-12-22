@@ -1,5 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 
 const founders = [
   {
@@ -7,7 +9,8 @@ const founders = [
     role: "Founder",
     bio: "Visionary leader with a passion for transforming traditional workflows through technology.",
     initials: "AD",
-    image: "/assets/founder_1.png"
+    image: "/assets/founder_1.png",
+    journey: "/journey"
   },
 ];
 
@@ -61,6 +64,12 @@ export function Founders() {
               <p className="text-muted-foreground leading-relaxed">
                 {founder.bio}
               </p>
+              {/* A full page load, so the journey opens at its top from its pre-rendered HTML. */}
+              <Button className="mt-6 rounded-full px-6" asChild>
+                <a href={founder.journey}>
+                  Follow my journey <ArrowRight className="h-4 w-4" />
+                </a>
+              </Button>
             </motion.div>
           ))}
         </div>
