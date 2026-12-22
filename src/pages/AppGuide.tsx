@@ -1,3 +1,4 @@
+import WorkoutSamples from "./axpo-fitness/WorkoutSamples";
 import { ArrowUpRight } from "lucide-react";
 import { GuideLinks } from "@/components/seo/GuideLinks";
 import { APPS } from "@/lib/constants";
@@ -61,6 +62,7 @@ export default function AppGuide({ guide }: { guide: Guide }) {
         <p className="mt-3 text-lg leading-relaxed">{guide.detail}</p>
         <a className="mt-8 inline-block font-semibold underline underline-offset-4" href={product.path}>Explore {GUIDE_NAMES[app]} →</a>
       </article>
+      {["/free-workout-planner", "/workout-app-without-subscription"].includes(guide.path) && <WorkoutSamples />}
       <GuideLinks app={app} current={guide.path} />
     </main>
   );

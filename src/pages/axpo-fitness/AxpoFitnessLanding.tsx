@@ -1,3 +1,4 @@
+import WorkoutSamples from "./WorkoutSamples";
 import { useStoreLink } from "./useStoreLink";
 import { GuideLinks } from "@/components/seo/GuideLinks";
 import {
@@ -264,6 +265,7 @@ export default function AxpoFitnessLanding() {
         </div>
       </section>
 
+      <WorkoutSamples />
       <GuideLinks app="fitness" />
 
       <AppFaq
