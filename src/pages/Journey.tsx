@@ -34,13 +34,13 @@ const stops = [
     "AI Agents and Content related stuff, enterprise again",
   ],
   [
-    "Jul 2026 – Present",
+    "",
     "Laid off 🥲",
     "Sadly yes I was also impacted ☕ 🎧 📚",
     "j-glass j-break",
   ],
   [
-    "Jul 2026 – Present",
+    "June 2026 – Present",
     "DigiCert",
     "Phew! 😮‍💨 I landed at DigiCert. Back to building AI agents, and finally down to one open tab on LinkedIn.",
   ],
