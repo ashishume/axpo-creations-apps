@@ -298,5 +298,21 @@ export const APP_GUIDES = guides.map((guide) => {
   return { ...guide, seo };
 });
 
+export const journey: SeoPage = {
+  path: "/journey",
+  title: "Ashish Debnath | My journey at Axpo Labs",
+  description: "From studying electronics in Chandigarh to building AI agents in Bengaluru. Follow Ashish Debnath’s journey and explore AxpoFit, AxpoMoney and Collage Magic.",
+  image: SITE_ORIGIN + "/journey.webp",
+  imageAlt: "A traveler on a winding road under a full moon",
+  faq: [],
+  jsonLd: [{
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Ashish Debnath",
+    url: SITE_ORIGIN + "/journey",
+    sameAs: ["https://www.linkedin.com/in/ashishume/", "https://github.com/ashishume"],
+  }],
+};
+
 /** Routes written to dist/<route>/index.html at build time. */
-export const PRERENDERED_PAGES: SeoPage[] = [fitness, money, collage, ...APP_GUIDES.map(({ seo }) => seo)];
+export const PRERENDERED_PAGES: SeoPage[] = [fitness, money, collage, journey, ...APP_GUIDES.map(({ seo }) => seo)];

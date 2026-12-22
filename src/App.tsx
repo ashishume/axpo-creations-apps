@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
+import Journey from "@/pages/Journey";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Products from "@/pages/Products";
@@ -34,6 +35,7 @@ import { SiteMotion } from "@/components/motion/SiteMotion";
 
 function Router({ prerendered }: { prerendered: boolean }) {
   const [location] = useLocation();
+  if (location === "/journey" || location === "/journey/") return <Journey />;
 
   return (
     <SiteMotion routeKey={location} skipInitialAnimation={prerendered}>
