@@ -1,0 +1,453 @@
+.journey {
+  background: #060606;
+  color: white;
+  --pad: clamp(24px, 7vw, 140px);
+}
+.journey a,
+.j-location,
+.j-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.j-glass {
+  background: linear-gradient(135deg, #ffffff18, #ffffff06);
+  border: 1px solid #ffffff38;
+  backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px #ffffff12;
+  border-radius: 50px;
+  transition: 0.3s;
+}
+.journey header,
+.j-location {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+}
+.journey header {
+  top: 4vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+}
+.j-logo {
+  font:
+    500 21px Outfit,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.journey nav {
+  display: flex;
+  padding: 3px 8px;
+}
+.journey nav a {
+  padding: 0 18px;
+  height: 44px;
+  font-size: 14px;
+  border-radius: 50px;
+}
+.journey nav a:hover,
+.journey a.j-glass:hover {
+  background-color: #ffffff20;
+}
+.j-hero {
+  height: 100svh;
+  min-height: 670px;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  padding: 0 var(--pad);
+  isolation: isolate;
+}
+.j-scene {
+  position: absolute;
+  z-index: -2;
+  left: 70%;
+  top: 48%;
+  transform: translate(-70%, -48%);
+  height: max(100%, 62.5vw);
+  max-width: none;
+  width: auto;
+}
+.j-sky,
+.j-hero:after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.j-hero:after {
+  content: "";
+  background: linear-gradient(transparent 82%, #060606);
+}
+.j-sky i {
+  position: absolute;
+  background: white;
+  width: 2px;
+  height: 2px;
+  box-shadow: 0 0 6px white;
+  border-radius: 50%;
+}
+.j-location {
+  bottom: 5%;
+  font-size: 13px;
+  color: #ccc;
+}
+.j-label {
+  font:
+    500 11px Inter,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.21em;
+  color: #ccc;
+  gap: 14px;
+}
+.j-label span {
+  width: 38px;
+  height: 1px;
+  background: #aaa;
+}
+.journey h1,
+.journey h2 {
+  font:
+    400 clamp(84px, min(10.2vw, 16vh), 180px)/0.92 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.055em;
+  margin: 22px 0 28px;
+}
+.journey em {
+  color: #ddd;
+  font-weight: normal;
+}
+.journey h1 em {
+  display: block;
+}
+.journey p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #bdbdbd;
+}
+.j-intro p {
+  max-width: min(40vw, 40ch);
+  text-wrap: balance;
+  font-size: clamp(17px, 1.35vw, 22px);
+  color: #ddd;
+  line-height: 1.55;
+}
+.j-button {
+  margin-top: 34px;
+  font-size: 14px;
+  padding: 15px 23px;
+}
+.journey .j-button {
+  gap: 20px;
+}
+.j-section {
+  padding: clamp(80px, 12vw, 190px) var(--pad);
+}
+.journey h2 {
+  font-size: clamp(48px, 6vw, 108px);
+  line-height: 1.05;
+}
+.journey h3 {
+  font:
+    400 clamp(28px, 2.7vw, 52px) Georgia,
+    serif;
+  margin: 12px 0;
+}
+#career {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: radial-gradient(ellipse at left, #212121, transparent 65%);
+}
+.j-heading {
+  position: sticky;
+  top: 30vh;
+  align-self: start;
+}
+.journey ol {
+  border-left: 1px solid #ffffff38;
+  margin-left: 7px;
+}
+.journey li {
+  position: relative;
+  padding: 0 0 75px 42px;
+  max-width: 560px;
+}
+.journey .j-break {
+  padding: clamp(18px, 3vw, 30px);
+  border-radius: 24px;
+  background-color: #ffffff09;
+}
+.j-break p {
+  color: #eee;
+}
+.journey li:last-child {
+  padding-bottom: 0;
+}
+.journey li:before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 9px;
+  width: 9px;
+  height: 9px;
+  background: white;
+  box-shadow: 0 0 18px white;
+  border-radius: 50%;
+}
+#apps {
+  background:
+    linear-gradient(#060606, #06060688, #060606),
+    url(/journey.webp) center / cover;
+}
+.j-grid {
+  margin-top: 55px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.j-grid article {
+  position: relative;
+  display: flex;
+  gap: 9px;
+  flex-direction: column;
+  align-items: start;
+  border-radius: 28px;
+  padding: clamp(24px, 3vw, 60px);
+  background-color: #111a;
+}
+.j-grid img {
+  border-radius: 23%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.j-stores {
+  margin-top: auto;
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.j-stores a {
+  min-height: 44px;
+  padding: 0 12px;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid #ffffff40;
+  border-radius: 24px;
+  background: #ffffff0d;
+}
+.j-stores span {
+  color: #ccc;
+  font-size: 14px;
+  line-height: 44px;
+}
+/* A single store link makes the entire card tappable. */
+.j-stores a:only-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+}
+.j-stores a:hover, .j-stores a:focus-visible {
+  background: #ffffff26;
+}
+.journey footer {
+  text-align: center;
+  background: linear-gradient(#060606, #060606cb, #06060688), url(/journey.webp) 70% center / cover;
+}
+.journey footer p {
+  max-width: 48ch;
+  margin: auto;
+  text-wrap: pretty;
+  color: #eee;
+}
+.journey .j-chat {
+  padding: 14px 28px;
+  gap: 20px;
+  margin-top: 28px;
+  background-color: #0009;
+  text-align: left;
+  font-weight: 600;
+}
+.j-chat small {
+  display: block;
+  font-weight: 400;
+  color: #ddd;
+}
+.journey footer div .j-button {
+  background-color: #0009;
+  margin-top: 16px;
+}
+.journey footer div {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.journey footer > a[href="#start"] {
+  margin-top: 74px;
+  font-size: 14px;
+  color: #ccc;
+  padding: 12px;
+}
+@media (max-width: 900px) {
+  .j-grid,
+  #career {
+    grid-template-columns: 1fr;
+  }
+  .j-heading {
+    position: static;
+    margin-bottom: 34px;
+  }
+  .journey li {
+    padding: 0 0 56px 26px;
+  }
+}
+@media (max-aspect-ratio: 11/10), (max-width: 740px) {
+  .journey {
+    --pad: 5vw;
+  }
+  .j-hero {
+    display: block;
+    text-align: center;
+    padding-top: max(104px, 14svh);
+    min-height: 568px;
+  }
+  .journey header {
+    top: 22px;
+  }
+  .j-logo {
+    font-size: 16px;
+    gap: 5px;
+  }
+  .j-logo svg {
+    width: 21px;
+  }
+  .journey nav {
+    padding: 0 5px;
+  }
+  .journey nav a {
+    font-size: 12px;
+    padding: 0 9px;
+    gap: 3px;
+  }
+  .j-scene {
+    top: auto;
+    bottom: 0;
+    left: 50%;
+    height: 65%;
+    transform: translateX(-70%);
+    mask-image:
+      linear-gradient(transparent, #000 22%),
+      linear-gradient(to left, transparent, #000 14%);
+    mask-composite: intersect;
+  }
+  .j-label {
+    font-size: 10px;
+  }
+  .j-intro .j-label span,
+  .j-location {
+    display: none;
+  }
+  .journey h1 {
+    font-size: clamp(52px, min(17vw, 8.8svh), 100px);
+    margin: 12px 0 18px;
+  }
+  .j-intro p {
+    max-width: 310px;
+    font-size: 16px;
+    margin: auto;
+  }
+  .j-intro .j-button {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    background-color: #1119;
+  }
+  .j-button {
+    padding: 14px 18px;
+  }
+}
+@media (max-width: 360px) {
+  .journey nav a {
+    padding: 0 7px;
+  }
+  .journey nav svg {
+    display: none;
+  }
+  .journey .j-button {
+    gap: 10px;
+  }
+}
+@keyframes j-rise {
+  from {
+    opacity: 0;
+    translate: 0 25px;
+  }
+}
+@keyframes j-star {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 0.8;
+    scale: 1.15;
+  }
+}
+@keyframes j-drift {
+  to {
+    translate: 0 12%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.journey) {
+    scroll-behavior: smooth;
+  }
+  .j-intro > :not(.j-button) {
+    animation: j-rise 0.9s ease-out;
+  }
+  .j-sky i {
+    animation: j-star 3s infinite alternate;
+  }
+  @supports (animation-timeline: view()) {
+    .journey li,
+    .j-grid article,
+    .journey footer h2 {
+      animation: j-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    .j-scene {
+      animation: j-drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@media (max-height: 740px) and (max-width: 740px),
+  (max-height: 740px) and (max-aspect-ratio: 11/10) {
+  .j-hero {
+    padding-top: 82px;
+  }
+  .journey h1 {
+    font-size: clamp(46px, 8svh, 59px);
+    margin: 7px 0 12px;
+  }
+  .j-intro p {
+    font-size: 14px;
+    max-width: 265px;
+  }
+  .j-scene {
+    height: 60%;
+  }
+  .j-intro .j-button {
+    bottom: 3%;
+  }
+}

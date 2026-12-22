@@ -3,6 +3,7 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "rewrites": [
+    { "source": "/journey", "destination": "/journey/index.html" },
     {
       "source": "/figureout",
       "destination": "/figureout/index.html"
