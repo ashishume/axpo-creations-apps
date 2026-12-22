@@ -1,7 +1,18 @@
+import { initJourneyAnalytics, trackJourney } from "@/lib/journeyAnalytics";
 import { useEffect, useState } from "react";
-import { detectMobilePlatform, type MobilePlatform } from "@/lib/mobilePlatform";
+import {
+  detectMobilePlatform,
+  type MobilePlatform,
+} from "@/lib/mobilePlatform";
 import { APPS } from "@/lib/constants";
-import { ArrowDown, ArrowUp, ArrowUpRight, MapPin, MessageCircle, Orbit } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpRight,
+  MapPin,
+  MessageCircle,
+  Orbit,
+} from "lucide-react";
 import { journey } from "@/seo/apps";
 import { useSeo } from "@/seo/useSeo";
 import "./Journey.css";
@@ -58,6 +69,7 @@ const apps = [
 
 export default function Journey() {
   useSeo(journey);
+  useEffect(initJourneyAnalytics, []);
   const [platform, setPlatform] = useState<MobilePlatform>("other");
   useEffect(() => {
     setPlatform(detectMobilePlatform(navigator));
@@ -97,13 +109,21 @@ export default function Journey() {
           </nav>
         </header>
         <div className="j-intro">
-          <h1>Hello <em>there.</em></h1>
-          <p className="j-question">You scanned this from your car, didn’t you?</p>
+          <h1>
+            Hello <em>there.</em>
+          </h1>
+          <p className="j-question">
+            You scanned this from your car, didn’t you?
+          </p>
           <p>
             I’m Ashish Debnath. While traffic stands still, let me take you on a
             little detour. Who knows? I might be able to help you someday.
           </p>
-          <a className="j-button j-glass" href="#apps">
+          <a
+            className="j-button j-glass"
+            href="#apps"
+            onClick={() => trackJourney("journey_start")}
+          >
             Scroll through my journey <ArrowDown size={18} />
           </a>
         </div>
@@ -127,12 +147,30 @@ export default function Journey() {
               <p>{story}</p>
               <div className="j-stores">
                 {platform !== "android" && app.iosUrl && (
-                  <a href={app.iosUrl} aria-label={`${name} on the App Store`}>
+                  <a
+                    href={app.iosUrl}
+                    onClick={() =>
+                      trackJourney("app_store_click", {
+                        app_name: name,
+                        store: "ios",
+                      })
+                    }
+                    aria-label={`${name} on the App Store`}
+                  >
                     App Store <ArrowUpRight size={16} />
                   </a>
                 )}
                 {platform !== "ios" && "androidUrl" in app && (
-                  <a href={app.androidUrl} aria-label={`${name} on Google Play`}>
+                  <a
+                    href={app.androidUrl}
+                    onClick={() =>
+                      trackJourney("app_store_click", {
+                        app_name: name,
+                        store: "android",
+                      })
+                    }
+                    aria-label={`${name} on Google Play`}
+                  >
                     Google Play <ArrowUpRight size={16} />
                   </a>
                 )}
@@ -170,20 +208,37 @@ export default function Journey() {
         <h2>
           Still in <em>traffic?</em>
         </h2>
-        <p>If you scanned my QR code because you were bored in traffic, say hi on WhatsApp when you’re safely parked. I’d love to know which signal brought us together.</p>
-        <a className="j-glass j-chat" href="https://wa.me/918557098095">
+        <p>
+          If you scanned my QR code because you were bored in traffic, say hi on
+          WhatsApp when you’re safely parked. I’d love to know which signal
+          brought us together.
+        </p>
+        <a
+          className="j-glass j-chat"
+          onClick={() => trackJourney("contact_click", { method: "whatsapp" })}
+          href="https://wa.me/918557098095"
+        >
           <MessageCircle size={23} />
-          <span>WhatsApp me<small>+91 8557098095</small></span>
+          <span>
+            WhatsApp me<small>+91 8557098095</small>
+          </span>
           <ArrowUpRight size={18} />
         </a>
         <div>
           <a
             className="j-button j-glass"
+            onClick={() =>
+              trackJourney("contact_click", { method: "linkedin" })
+            }
             href="https://www.linkedin.com/in/ashishume/"
           >
             LinkedIn <ArrowUpRight size={16} />
           </a>
-          <a className="j-button j-glass" href="https://github.com/ashishume">
+          <a
+            className="j-button j-glass"
+            onClick={() => trackJourney("contact_click", { method: "github" })}
+            href="https://github.com/ashishume"
+          >
             GitHub <ArrowUpRight size={16} />
           </a>
         </div>
