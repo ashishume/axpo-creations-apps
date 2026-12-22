@@ -20,7 +20,7 @@ const stops = [
   [
     "Oct 2024 – April 2026",
     "Contentstack",
-    "Content related stuff, enterprise again",
+    "AI Agents and Content related stuff, enterprise again",
   ],
   [
     "Jul 2026 – Present",
@@ -31,7 +31,7 @@ const stops = [
   [
     "Jul 2026 – Present",
     "DigiCert",
-    "Feoo (peace), Finally something",
+    "Phew! 😮‍💨 I landed at DigiCert. Back to building AI agents, and finally down to one open tab on LinkedIn.",
   ],
 ];
 
@@ -97,17 +97,14 @@ export default function Journey() {
           </nav>
         </header>
         <div className="j-intro">
-          <div className="j-label">
-            <span /> Hello, I’m
-          </div>
-          <h1>
-            Ashish <em>Debnath</em>
-          </h1>
+          <h1>Hello <em>there.</em></h1>
+          <p className="j-question">You scanned this from your car, didn’t you?</p>
           <p>
-            I build AI agents at DigiCert. After work, I unwind by building apps at Axpo Labs. Yes, more code.
+            I’m Ashish Debnath. While traffic stands still, let me take you on a
+            little detour. Who knows? I might be able to help you someday.
           </p>
           <a className="j-button j-glass" href="#apps">
-            See my apps <ArrowDown size={18} />
+            Scroll through my journey <ArrowDown size={18} />
           </a>
         </div>
         <div className="j-location">

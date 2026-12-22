@@ -122,8 +122,13 @@
   color: #ddd;
   font-weight: normal;
 }
-.journey h1 em {
-  display: block;
+.journey h1 {
+  font-size: clamp(64px, 8vw, 150px);
+}
+.j-intro .j-question {
+  font-weight: 600;
+  color: white;
+  margin-bottom: 12px;
 }
 .journey p {
   font-size: 16px;
@@ -350,16 +355,15 @@
   .j-label {
     font-size: 10px;
   }
-  .j-intro .j-label span,
   .j-location {
     display: none;
   }
   .journey h1 {
-    font-size: clamp(52px, min(17vw, 8.8svh), 100px);
+    font-size: clamp(44px, min(15.5vw, 8.8svh), 100px);
     margin: 12px 0 18px;
   }
   .j-intro p {
-    max-width: 310px;
+    max-width: 36ch;
     font-size: 16px;
     margin: auto;
   }
@@ -442,7 +446,8 @@
   }
   .j-intro p {
     font-size: 14px;
-    max-width: 265px;
+    max-width: 36ch;
+    line-height: 1.4;
   }
   .j-scene {
     height: 60%;
