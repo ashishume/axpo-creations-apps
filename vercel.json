@@ -40,6 +40,78 @@
       "destination": "/axpo.html"
     },
     {
+      "source": "/free-workout-planner",
+      "destination": "/free-workout-planner/index.html"
+    },
+    {
+      "source": "/ai-food-calorie-tracker",
+      "destination": "/ai-food-calorie-tracker/index.html"
+    },
+    {
+      "source": "/indian-food-calorie-tracker",
+      "destination": "/indian-food-calorie-tracker/index.html"
+    },
+    {
+      "source": "/period-cycle-workout",
+      "destination": "/period-cycle-workout/index.html"
+    },
+    {
+      "source": "/personal-trainer-online",
+      "destination": "/personal-trainer-online/index.html"
+    },
+    {
+      "source": "/workout-app-without-subscription",
+      "destination": "/workout-app-without-subscription/index.html"
+    },
+    {
+      "source": "/split-trip-expenses",
+      "destination": "/split-trip-expenses/index.html"
+    },
+    {
+      "source": "/recurring-expense-tracker",
+      "destination": "/recurring-expense-tracker/index.html"
+    },
+    {
+      "source": "/receipt-expense-tracker",
+      "destination": "/receipt-expense-tracker/index.html"
+    },
+    {
+      "source": "/lend-borrow-tracker",
+      "destination": "/lend-borrow-tracker/index.html"
+    },
+    {
+      "source": "/voice-expense-tracker",
+      "destination": "/voice-expense-tracker/index.html"
+    },
+    {
+      "source": "/export-expenses-csv",
+      "destination": "/export-expenses-csv/index.html"
+    },
+    {
+      "source": "/photo-video-collage",
+      "destination": "/photo-video-collage/index.html"
+    },
+    {
+      "source": "/seamless-carousel-maker",
+      "destination": "/seamless-carousel-maker/index.html"
+    },
+    {
+      "source": "/instagram-collage-sizes",
+      "destination": "/instagram-collage-sizes/index.html"
+    },
+    {
+      "source": "/add-music-to-collage",
+      "destination": "/add-music-to-collage/index.html"
+    },
+    {
+      "source": "/private-photo-collage",
+      "destination": "/private-photo-collage/index.html"
+    },
+    {
+      "source": "/export-collage-mp4-png",
+      "destination": "/export-collage-mp4-png/index.html"
+    },
+    {
       "source": "/axpo-fitness",
       "destination": "/axpo-fitness/index.html"
     },

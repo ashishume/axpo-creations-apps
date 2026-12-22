@@ -6,6 +6,7 @@
  *
  * Store names differ from the working names: always mention both so people searching either one find the page.
  */
+import { guides } from "./guides";
 import { APPS } from "@/lib/constants";
 
 export const SITE_ORIGIN = "https://www.axpocreation.com";
@@ -278,5 +279,24 @@ const collage: SeoPage = {
 
 export const SEO_PAGES = { fitness, money, collage } as const;
 
+export const GUIDE_NAMES = { fitness: "AxpoFit", money: "AxpoMoney", collage: "Collage Magic" };
+
+export const APP_GUIDES = guides.map((guide) => {
+  const app = SEO_PAGES[guide.app];
+  const faq = [
+    { question: guide.question, answer: guide.answer },
+    { question: guide.followUp, answer: guide.detail },
+  ];
+  const seo: SeoPage = {
+    ...app,
+    path: guide.path,
+    title: guide.label + " | " + GUIDE_NAMES[guide.app],
+    description: guide.answer,
+    faq,
+    jsonLd: [app.jsonLd[0], faqPage(SITE_ORIGIN + guide.path, faq)],
+  };
+  return { ...guide, seo };
+});
+
 /** Routes written to dist/<route>/index.html at build time. */
-export const PRERENDERED_PAGES: SeoPage[] = [fitness, money, collage];
+export const PRERENDERED_PAGES: SeoPage[] = [fitness, money, collage, ...APP_GUIDES.map(({ seo }) => seo)];

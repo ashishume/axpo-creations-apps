@@ -3,6 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { APPS } from "@/lib/constants";
 import { AxpoMark } from "@/components/axpo/AxpoMark";
 import { ChartPie, HandCoins, Users } from "lucide-react";
+import { GuideLinks } from "@/components/seo/GuideLinks";
 import { AppFaq } from "@/components/seo/AppFaq";
 import { MONEY_FAQ, SEO_PAGES } from "@/seo/apps";
 import { useSeo } from "@/seo/useSeo";
@@ -128,6 +129,7 @@ export default function ExpenseTrackerApp() {
             </div>
           </div>
         </section>
+        <GuideLinks app="money" />
         <AppFaq
           id="money-faq"
           title="AxpoMoney questions, answered"

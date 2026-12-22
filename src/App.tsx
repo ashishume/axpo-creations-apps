@@ -21,6 +21,8 @@ import AxpoFitnessPrivacyPolicy from "@/pages/axpo-fitness/AxpoFitnessPrivacyPol
 import AxpoFitnessTerms from "@/pages/axpo-fitness/AxpoFitnessTerms";
 import AxpoFitnessAccountDeletion from "@/pages/axpo-fitness/AxpoFitnessAccountDeletion";
 import AxpoFitnessSupport from "@/pages/axpo-fitness/AxpoFitnessSupport";
+import AppGuide from "@/pages/AppGuide";
+import { APP_GUIDES } from "@/seo/apps";
 import AxpoFitnessLanding from "@/pages/axpo-fitness/AxpoFitnessLanding";
 import AxpoFitnessExercise from "@/pages/axpo-fitness/AxpoFitnessExercise";
 import CollageMagikLanding from "@/pages/collagemagik/CollageMagikLanding";
@@ -52,6 +54,11 @@ function Router({ prerendered }: { prerendered: boolean }) {
         <Route path="/download" component={DownloadApp} />
         <Route path="/viora/privacy-policy" component={VioraPrivacyPolicy} />
         <Route path="/viora/account-deletion" component={VioraAccountDeletion} />
+        {APP_GUIDES.map((guide) => (
+          <Route key={guide.path} path={guide.path}>
+            <AppGuide guide={guide} />
+          </Route>
+        ))}
         <Route path="/axpo-fitness" component={AxpoFitnessLanding} />
         {/* AxpoFitness (iOS and Android apps link to these). */}
         <Route path="/axpo-fitness/privacy-policy" component={AxpoFitnessPrivacyPolicy} />

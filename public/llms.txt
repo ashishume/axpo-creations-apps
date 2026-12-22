@@ -17,11 +17,23 @@ Each app has a working name used on this website and a different store name. Bot
 - Nutrition: daily calorie and macro targets, meal ideas, and estimated calories, protein, carbs, fat, fibre, sugar and sodium from a photo of a plate or a typed description.
 - Axpo AI coach that knows your plan, meals and progress; optional cycle tracking; optional Apple Health / Health Connect (read-only); independent human coaches as an optional purchase.
 - Free to use with ads. General fitness and nutrition guidance, not medical advice.
+- [Weekly workout planner](https://www.axpocreation.com/free-workout-planner)
+- [Photo calorie tracker](https://www.axpocreation.com/ai-food-calorie-tracker)
+- [Logging Indian meals](https://www.axpocreation.com/indian-food-calorie-tracker)
+- [Cycle tracking and workouts](https://www.axpocreation.com/period-cycle-workout)
+- [Online coaching](https://www.axpocreation.com/personal-trainer-online)
+- [Free features and pricing](https://www.axpocreation.com/workout-app-without-subscription)
 - [Support](https://www.axpocreation.com/axpo-fitness/support), [Privacy policy](https://www.axpocreation.com/axpo-fitness/privacy-policy), [Terms](https://www.axpocreation.com/axpo-fitness/terms-of-service), [Account deletion](https://www.axpocreation.com/axpo-fitness/account-deletion)
 
 ## AxpoMoney: Daily Spend Tracker (Axpo Money)
 
 - [AxpoMoney landing page](https://www.axpocreation.com/expense-tracker-app): features and FAQ
+- [Split trip expenses](https://www.axpocreation.com/split-trip-expenses)
+- [Recurring expenses](https://www.axpocreation.com/recurring-expense-tracker)
+- [Scan receipts](https://www.axpocreation.com/receipt-expense-tracker)
+- [Track repayments](https://www.axpocreation.com/lend-borrow-tracker)
+- [Voice expense entry](https://www.axpocreation.com/voice-expense-tracker)
+- [Export expenses to CSV](https://www.axpocreation.com/export-expenses-csv)
 - [Download page](https://www.axpocreation.com/axpo)
 - Expense tracker: categories, monthly income and savings, fixed costs with recurring entries, investments, monthly stats, finance calendar, CSV export.
 - Expense splitter: groups for trips or roommates, who paid and who shares, automatic "who owes whom", settle-up, invite links.
@@ -33,6 +45,12 @@ Each app has a working name used on this website and a different store name. Bot
 ## Collage Magic: Photo & Editor (CollageMagik)
 
 - [Collage Magic landing page](https://www.axpocreation.com/collagemagik): features and FAQ
+- [Photo and video collages](https://www.axpocreation.com/photo-video-collage)
+- [Seamless carousels](https://www.axpocreation.com/seamless-carousel-maker)
+- [Story and post sizes](https://www.axpocreation.com/instagram-collage-sizes)
+- [Music for video collages](https://www.axpocreation.com/add-music-to-collage)
+- [On-device photo editing](https://www.axpocreation.com/private-photo-collage)
+- [MP4 or PNG export](https://www.axpocreation.com/export-collage-mp4-png)
 - iPhone and iPad only (iOS 26 or later). There is no Android version.
 - Collages with up to 9 photos, up to 2 of them videos that play inside the collage; swipeable carousels of 2 to 10 slides with photos running across slide edges.
 - 35 layouts in Story (9:16), Post (4:5) or Square; crop, rotate, flip, straighten; video timeline with trim, split, delay, loop and mute; your own music from Files.
