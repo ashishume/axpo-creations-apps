@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import WorkoutSamples from "./WorkoutSamples";
+import { useStoreLink } from "./useStoreLink";
+import { GuideLinks } from "@/components/seo/GuideLinks";
 import {
   Activity,
   ArrowDown,
@@ -16,7 +18,6 @@ import {
   Utensils,
 } from "lucide-react";
 import "./AxpoFitnessLanding.css";
-import { APPS } from "@/lib/constants";
 import { AppFaq } from "@/components/seo/AppFaq";
 import { FITNESS_FAQ, SEO_PAGES } from "@/seo/apps";
 import { useSeo } from "@/seo/useSeo";
@@ -77,20 +78,6 @@ const steps = [
     detail: "Log a session, check in on your progress and shape the next week as you go.",
   },
 ];
-
-/**
- * Goes through the store link so the click is counted, keeping the ad's gclid and utm parameters. The pre-rendered
- * HTML has the plain link; the page's own query string is added once it runs in the browser.
- */
-function useStoreLink(store: "ios" | "android") {
-  const [href, setHref] = useState(`${APPS.fitness.downloadUrl}?store=${store}`);
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    params.set("store", store);
-    setHref(`${APPS.fitness.downloadUrl}?${params}`);
-  }, [store]);
-  return href;
-}
 
 function Brand() {
   return (
@@ -277,6 +264,9 @@ export default function AxpoFitnessLanding() {
           <div className="fitness-cycle-spark" aria-hidden="true">✳</div>
         </div>
       </section>
+
+      <WorkoutSamples />
+      <GuideLinks app="fitness" />
 
       <AppFaq
         id="fitness-faq"

@@ -1,0 +1,26 @@
+.samples { width:min(960px,90%); margin: 48px auto; color:#241d34; line-height:1.55; }
+.samples h2 { font-size:clamp(28px,4vw,44px); font-weight:700; letter-spacing:-.035em; line-height:1.15; }
+.samples > p { margin:12px 0 26px; color:#554f62; }
+.samples details { border-top:1px solid #dad4e2; }
+.samples summary { display:flex; align-items:center; justify-content:space-between; padding:18px 4px; font-size:21px; font-weight:600; cursor:pointer; }
+.samples summary::-webkit-details-marker { display:none; }
+.samples details[open] summary svg { transform:rotate(180deg); }
+.sample-pair { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:32px; padding-bottom:32px; }
+.sample-pair article { min-width:0; }
+.sample-video { width:100%; min-width:0; background:#211b30; aspect-ratio:16/10; min-height:200px; position:relative; border-radius:16px; overflow:hidden; }
+.sample-video :is(button,img,iframe) { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.sample-video button { display:grid; place-items:center; cursor:pointer; }
+.sample-video button:focus-visible { outline:4px solid #ceb2f8; outline-offset:-5px; }
+.sample-video img { object-fit:cover; }
+.sample-video svg { position:relative; width:54px; height:54px; padding:15px; color:#241d34; background:#ceb2f8; border-radius:50%; }
+.samples .sample-source { display:inline-block; font-size:14px; margin:10px 0; color:#613697; text-decoration:underline; }
+.samples h3 { font-size:23px; font-weight:650; line-height:1.25; }
+.samples h3 + p { color:#635b70; font-size:15px; margin-top:6px; }
+.samples ol { list-style:decimal; padding-left:1.35em; margin:16px 0; }
+.samples li + li { margin-top:10px; }
+.sample-tip { padding:14px 16px; background:#efe8fb; border-radius:12px; }
+.sample-tip strong { display:block; }
+.sample-more { background:#211b30; border-radius:18px; color:white; padding:26px; text-align:center; }
+.sample-more a { display:inline-block; padding:12px 17px; font-weight:600; margin:16px 5px 0; border-radius:28px; color:#211b30; background:#ceb2f8; }
+.sample-more a:hover, .sample-video button:hover svg { background:#9ce3c9; }
+@media(max-width:720px) { .sample-pair { grid-template-columns:minmax(0,1fr); } .sample-more { padding:22px 12px; } }

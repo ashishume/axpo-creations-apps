@@ -17,6 +17,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { APPS } from "@/lib/constants";
 import { APP_NAME, BASE, useCollageMagikFavicon } from "./CollageMagikLayout";
+import { GuideLinks } from "@/components/seo/GuideLinks";
 import { AppFaq } from "@/components/seo/AppFaq";
 import { COLLAGE_FAQ, SEO_PAGES } from "@/seo/apps";
 import { useSeo } from "@/seo/useSeo";
@@ -178,6 +179,7 @@ export default function CollageMagikLanding() {
           </div>
         </section>
 
+        <GuideLinks app="collage" />
         <AppFaq
           id="cm-faq"
           title="Collage Magic questions, answered"

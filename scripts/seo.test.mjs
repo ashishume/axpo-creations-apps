@@ -108,3 +108,32 @@ test("the SPA shell keeps the site-wide metadata", () => {
   assert.match(html, /<div id="root"><\/div>/);
   assert.ok(!existsSync(join(root, "dist-ssr")), "server build removed");
 });
+
+for (const page of pages) {
+  test(`${page.path} links to six pre-rendered guides for the right app`, () => {
+    const landing = read(`${page.path}/index.html`);
+    const nav = landing.match(/<nav[^>]*aria-label="[^"]+ guides"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(nav);
+    const paths = [...nav.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+    assert.equal(new Set(paths).size, 6);
+    for (const path of paths) {
+      const url = "https://www.axpocreation.com" + path;
+      const html = read(path + "/index.html");
+      assert.ok(html.includes('rel="canonical" href="' + url + '"'));
+      assert.ok(read("sitemap.xml").includes("<loc>" + url + "</loc>"));
+      assert.ok(read("llms.txt").includes("(" + url + ")"));
+      const rule = vercel.rewrites.find((r) => r.source === path || r.source === "/(.*)");
+      assert.equal(rule?.destination, path + "/index.html");
+      const [app, faq] = jsonLd(html);
+      assert.equal(app.url, "https://www.axpocreation.com" + page.path);
+      assert.equal(faq.mainEntity.length, 2);
+      const body = html.split("</head>")[1];
+      for (const item of faq.mainEntity) {
+        assert.ok(body.includes(item.name));
+        assert.ok(body.includes(item.acceptedAnswer.text));
+      }
+      for (const link of page.stores) assert.ok(body.includes('href="' + link + '"'));
+      if (page.path === "/collagemagik") assert.doesNotMatch(body, /Google Play|play\.google\.com/);
+    }
+  });
+}

@@ -1,0 +1,200 @@
+export const guides = [
+  {
+    app: "fitness",
+    path: "/free-workout-planner",
+    label: "Weekly workout planner",
+    question: "How can I plan workouts around a busy week?",
+    answer: "AxpoFit builds a free weekly plan for home or the gym using your goal, experience and available training days.",
+    heading: "Start with the days you can keep",
+    example: "If you have Monday, Wednesday and Saturday free, choose three days. Pick home or gym and review the exercises before your first session. Open a movement to see the instructions and look for a demo video if the setup is unfamiliar.",
+    followUp: "What happens during a session?",
+    detail: "Follow the exercises in order and use the built-in timer between sets. You can also browse more than 140 exercises."
+  },
+  {
+    app: "fitness",
+    path: "/ai-food-calorie-tracker",
+    label: "Photo calorie tracker",
+    question: "How do I log a meal from a photo?",
+    answer: "Take a photo of your plate in AxpoFit to get an estimate of calories, protein, carbohydrates and fat.",
+    heading: "Give the estimate some context",
+    example: "A photo can show the pasta and vegetables on your plate. It can easily miss the oil in a sauce. If you know the ingredients and amounts, try describing the meal instead. For example, enter “one cup of cooked pasta, half a cup of vegetables and two teaspoons of olive oil”.",
+    followUp: "Can I use it without taking pictures?",
+    detail: "Yes. Type what you ate. Both methods provide estimates, and portion size can make a big difference."
+  },
+  {
+    app: "fitness",
+    path: "/indian-food-calorie-tracker",
+    label: "Logging Indian meals",
+    question: "How do I log a homemade thali?",
+    answer: "In AxpoFit, describe each item in your thali and include portions, or take a photo to get a quick nutrition estimate.",
+    heading: "Try a more specific meal entry",
+    example: "Instead of entering “one thali”, try “two medium rotis, one cup of dal, half a cup of bhindi and half a cup of curd”. Include ghee or oil if you know how much was in your serving. For a shared dish, describe only the portion you ate.",
+    followUp: "Will two bowls of dal have the same calories?",
+    detail: "Recipes and bowl sizes vary. Use cups or grams when you know them and treat the result as an estimate."
+  },
+  {
+    app: "fitness",
+    path: "/period-cycle-workout",
+    label: "Cycle tracking and workouts",
+    question: "Can I track my cycle alongside workouts?",
+    answer: "AxpoFit offers optional cycle tracking with predictions and phase-based guidance alongside your workout plan.",
+    heading: "Decide what you want to track",
+    example: "You can start with a weekly workout plan alone. If you want cycle context, enable tracking and review the guidance alongside your schedule. Predictions are estimates and cannot tell you how you will feel on a particular day.",
+    followUp: "Does cycle tracking change every workout automatically?",
+    detail: "The feature provides guidance. You decide how to use it. For medical questions about symptoms or cycle changes, speak with a clinician."
+  },
+  {
+    app: "fitness",
+    path: "/personal-trainer-online",
+    label: "Online coaching",
+    question: "How can I find a fitness coach online?",
+    answer: "Browse independent fitness and nutrition coaches in AxpoFit. Human coaching is an optional paid service.",
+    heading: "Ask about the help you need",
+    example: "Before paying, check the price, how often you can expect feedback and what the coach will review. If you train at home, ask how they would adapt a session to the equipment you already own.",
+    followUp: "How does this differ from Axpo AI?",
+    detail: "Axpo AI answers questions using your plan, meals and progress. Choosing a human coach is a separate purchase."
+  },
+  {
+    app: "fitness",
+    path: "/workout-app-without-subscription",
+    label: "Free features and pricing",
+    question: "Can I use AxpoFit without a subscription?",
+    answer: "Yes. AxpoFit is free to use with ads. You can plan workouts and log meals without purchasing human coaching.",
+    heading: "What you can do for free",
+    example: "Build a home or gym plan, follow guided sessions with rest timers and estimate meal nutrition from a photo or description. You can use the workout planner even if you prefer to skip food logging.",
+    followUp: "What costs extra?",
+    detail: "Independent fitness and nutrition coaches offer paid services in the app. Review the offer and price before choosing a coach."
+  },
+  {
+    app: "money",
+    path: "/split-trip-expenses",
+    label: "Split trip expenses",
+    question: "How do we split a trip when everyone paid for something?",
+    answer: "Create a trip group in AxpoMoney, invite your friends and record the payer and participants for each bill.",
+    heading: "A weekend for three",
+    example: "You pay ₹3,000 for a shared room. Each traveller owes ₹1,000. A friend then pays ₹600 for a cab that only the two of you take. Include just those two people on the cab bill so the third traveller pays only for the room.",
+    followUp: "What happens when someone pays me back?",
+    detail: "Record a settle-up in the group so the remaining balances reflect the payment."
+  },
+  {
+    app: "money",
+    path: "/recurring-expense-tracker",
+    label: "Recurring expenses",
+    question: "How do I keep rent and subscriptions in my monthly totals?",
+    answer: "Use recurring entries for fixed costs in AxpoMoney so you can track regular bills alongside daily purchases.",
+    heading: "Separate fixed and changing amounts",
+    example: "Set up rent and a fixed streaming fee as recurring costs. If electricity varies each month, enter the actual bill separately. Check the finance calendar before adding a second entry for the same bill.",
+    followUp: "Where can I review the month?",
+    detail: "Use monthly stats to compare spending by category and the finance calendar to check individual dates."
+  },
+  {
+    app: "money",
+    path: "/receipt-expense-tracker",
+    label: "Scan receipts",
+    question: "How do I log an expense from a receipt?",
+    answer: "Scan the receipt in AxpoMoney or share a receipt or payment screenshot to the app from your phone.",
+    heading: "Check the final total",
+    example: "A restaurant receipt can show a subtotal, tax and a final amount. Compare the entry with what you actually paid and check the category before you count it in your monthly spending.",
+    followUp: "Should I also add the payment screenshot?",
+    detail: "Use one record for each purchase. Adding the receipt and the payment separately can double your total."
+  },
+  {
+    app: "money",
+    path: "/lend-borrow-tracker",
+    label: "Track repayments",
+    question: "How can I track partial repayments from a friend?",
+    answer: "Use the Lend section in AxpoMoney to record the person, amount and a note, then mark repayments as they arrive.",
+    heading: "Keep one record for the original amount",
+    example: "If you lend ₹2,000 and get ₹750 back, record a partial repayment against that entry. The remaining balance is ₹1,250. Mark it fully repaid once you receive the rest.",
+    followUp: "Can I track money I borrowed too?",
+    detail: "Yes. Record it as money borrowed and include a note so you can distinguish separate transactions with the same person."
+  },
+  {
+    app: "money",
+    path: "/voice-expense-tracker",
+    label: "Voice expense entry",
+    question: "Can I add expenses without typing?",
+    answer: "AxpoMoney accepts spoken expenses. Say the amount and what you bought, then review the entry.",
+    heading: "Keep each purchase separate",
+    example: "Try “150 rupees for lunch” and “80 rupees for a cab” as two entries. Check that each amount and category matches the purchase so food and travel stay separate in your monthly stats.",
+    followUp: "How many voice entries are free?",
+    detail: "The free plan includes three per day. Optional Premium includes unlimited voice entries and removes ads."
+  },
+  {
+    app: "money",
+    path: "/export-expenses-csv",
+    label: "Export expenses to CSV",
+    question: "How can I review my expenses in a spreadsheet?",
+    answer: "Export your AxpoMoney expenses as a CSV file and open it in a spreadsheet app.",
+    heading: "Build a monthly review",
+    example: "Keep a copy of the original export. In your working copy, check how the spreadsheet interpreted dates and amounts, then group entries by category and sum the amounts for the month.",
+    followUp: "Can I share just one category?",
+    detail: "Yes. In the spreadsheet, copy the rows you want into a separate file. Review the contents before sharing it."
+  },
+  {
+    app: "collage",
+    path: "/photo-video-collage",
+    label: "Photo and video collages",
+    question: "How do I put photos and videos in one collage?",
+    answer: "In Collage Magic on iPhone or iPad, choose a layout and use up to two cells for videos alongside still photos.",
+    heading: "Build a short travel recap",
+    example: "Try a three-cell layout with one landscape photo and two short clips. Trim each clip to the moment you want, then mute one if the two soundtracks compete.",
+    followUp: "How do I keep the videos moving?",
+    detail: "Export an MP4. A PNG captures a single still image."
+  },
+  {
+    app: "collage",
+    path: "/seamless-carousel-maker",
+    label: "Seamless carousels",
+    question: "How do I make a photo continue across two slides?",
+    answer: "Create a carousel in Collage Magic and position a photo across an edge shared by adjacent slides.",
+    heading: "Plan the swipe",
+    example: "For a three-slide panorama, place the main subject near the centre of a slide. Let the background cross each boundary. Review each slide on its own to check that faces and text remain readable.",
+    followUp: "How many slides can I use?",
+    detail: "Carousels support two to ten slides. Keep them in order when you publish."
+  },
+  {
+    app: "collage",
+    path: "/instagram-collage-sizes",
+    label: "Story and post sizes",
+    question: "Which collage size should I choose for a Story or post?",
+    answer: "Collage Magic offers a vertical 9:16 Story canvas, a 4:5 Post canvas and a square canvas.",
+    heading: "Choose the frame before cropping",
+    example: "For a full-height Story, start with 9:16. For a portrait feed post, try 4:5. Place the most important subject first and straighten or crop the remaining photos to fit their cells.",
+    followUp: "Can I change how a photo sits inside a cell?",
+    detail: "Yes. Crop, rotate, flip or straighten individual photos to adjust their framing."
+  },
+  {
+    app: "collage",
+    path: "/add-music-to-collage",
+    label: "Music for video collages",
+    question: "How can I add my own music to a video collage?",
+    answer: "Import a music file from Files into Collage Magic and use the video timeline to coordinate the clips.",
+    heading: "Keep the soundtrack clear",
+    example: "Mute the original clips if you want only the music. For a spoken introduction, keep that clip audible and delay the second video until the introduction ends. Preview the result before exporting.",
+    followUp: "Which format keeps the audio?",
+    detail: "Choose MP4 for video and sound. PNG is for a still image."
+  },
+  {
+    app: "collage",
+    path: "/private-photo-collage",
+    label: "On-device photo editing",
+    question: "Can I make a collage without creating an account?",
+    answer: "Yes. Collage Magic processes photos, videos and music on your iPhone or iPad without uploading them to its servers.",
+    heading: "Keep a personal copy",
+    example: "Arrange the photos and save the result to Photos instead of sharing it. If you use a shared album or cloud photo sync, check those settings separately before saving personal images.",
+    followUp: "Is there an Android version?",
+    detail: "Collage Magic is available only for iPhone and iPad running iOS or iPadOS 26 or later."
+  },
+  {
+    app: "collage",
+    path: "/export-collage-mp4-png",
+    label: "MP4 or PNG export",
+    question: "Should I save my collage as MP4 or PNG?",
+    answer: "Choose PNG for a still collage and H.264 MP4 for a collage with moving clips or sound in Collage Magic.",
+    heading: "Check the finished file",
+    example: "For a vertical video, start with 1080 × 1920. Supported iPhones can also export at 2160 × 3840. Open the result in Photos and check the end of each clip before sharing.",
+    followUp: "Can I repeat a shorter clip?",
+    detail: "Yes. Use the loop control on the shorter video in the timeline and preview it alongside the longer one."
+  }
+] as const;
